@@ -2,6 +2,12 @@ import { type RouteRecordRaw } from 'vue-router'
 
 export const routes: RouteRecordRaw[] = [
   {
+    // 经销商专用页：不进 LangLayout（无站点导航），noindex、不进 sitemap。
+    // URL 带 v2026 后缀增加隐蔽性，后缀可按年份更换。
+    path: '/:lang(cn|mic|vn|ru)/v2026',
+    component: () => import('@/views/DealerView.vue'),
+  },
+  {
     path: '/:lang(cn|mic|vn|ru)',
     component: () => import('@/views/LangLayout.vue'),
     children: [
