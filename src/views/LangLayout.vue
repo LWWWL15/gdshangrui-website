@@ -212,7 +212,7 @@ const pageDescMap: Record<string, { cn: string; mic: string; vn: string; ru: str
   '/tools/pressure-calculator': {
     cn: '热压机选型计算器：按板材幅面、层数与工艺要求估算所需压合力与电机功率，快速确定热压机规格。',
     mic: 'Hot press sizing calculator: estimate required press force and motor power from panel size, layer count and process, to pick the right hot press model.',
-    vn: 'Máy tính chọn máy ép nóng: ước tính lực ép và công suất động cơ theo khổ ván, số lớp và yêu cầu công nghệ.',
+    vn: 'Máy tính chọn máy ép nóng: ước tính lực ép và công suất động cơ theo khổ ván, số lớp và yêu cầu công nghệ, giúp xác định nhanh model máy ép nóng phù hợp với sản lượng và định mức khuôn của xưởng.',
     ru: 'Калькулятор подбора горячего пресса: расчёт усилия прессования и мощности привода по формату плиты, числу слоёв и технологии.',
   },
   '/tools/ground-pressure-calculator': {
