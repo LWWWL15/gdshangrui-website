@@ -3,6 +3,9 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { font-size: 16px; scroll-behavior: smooth; }
 
+// 锚点定位补偿：固定页眉会盖住跳转目标，给所有锚点目标预留页眉高度
+[id] { scroll-margin-top: 96px; }
+
 body {
   font-family: 'Inter', 'Noto Sans SC', -apple-system, sans-serif;
   background: $c-bg-primary;

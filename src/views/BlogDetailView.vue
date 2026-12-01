@@ -42,8 +42,18 @@
             <h2 id="solution">{{ t('解决方案', 'Solution', tm('blogDetail.solution', 'Solution'), tm('blogDetail.solution', 'Solution')) }}</h2>
             <p v-html="linkify(t(caseData.solutionCn, caseData.solutionMic, caseData.solutionVn || caseData.solutionMic, caseData.solutionRu))"></p>
 
-            <h2 id="results">{{ t('实施结果', 'Results', tm('blogDetail.results', 'Results'), tm('blogDetail.results', 'Results')) }}</h2>
-            <p v-html="linkify(t(caseData.resultsCn, caseData.resultsMic, caseData.resultsVn || caseData.resultsMic, caseData.resultsRu))"></p>
+            <h2 id="results">{{ faqData.items.length && !faqData.lead ? t('常见问题', 'FAQ', tm('blogDetail.faq', 'FAQ'), tm('blogDetail.faq', 'FAQ')) : t('实施结果', 'Results', tm('blogDetail.results', 'Results'), tm('blogDetail.results', 'Results')) }}</h2>
+            <template v-if="faqData.items.length">
+              <p v-if="faqData.lead" v-html="linkify(faqData.lead)"></p>
+              <div class="blog-faq">
+                <div v-for="(f, fi) in faqData.items" :key="fi" class="blog-faq-item">
+                  <p class="blog-faq-q">{{ f.q }}</p>
+                  <p class="blog-faq-a" v-html="linkify(f.a)"></p>
+                </div>
+              </div>
+              <p v-if="faqData.tail" v-html="linkify(faqData.tail)"></p>
+            </template>
+            <p v-else v-html="linkify(t(caseData.resultsCn, caseData.resultsMic, caseData.resultsVn || caseData.resultsMic, caseData.resultsRu))"></p>
 
             <h2 id="customer-feedback">{{ t('客户反馈', 'Customer Feedback', tm('blogDetail.customerFeedback', 'Customer Feedback'), tm('blogDetail.customerFeedback', 'Customer Feedback')) }}</h2>
             <blockquote class="article-quote">
@@ -140,7 +150,7 @@
             <nav class="toc-nav">
               <a href="#project-background" class="toc-link">{{ t('项目背景', 'Project Background', tm('blogDetail.tocBackground', 'Project Background'), tm('blogDetail.tocBackground', 'Project Background')) }}</a>
               <a href="#solution" class="toc-link">{{ t('解决方案', 'Solution', tm('blogDetail.tocSolution', 'Solution'), tm('blogDetail.tocSolution', 'Solution')) }}</a>
-              <a href="#results" class="toc-link">{{ t('实施结果', 'Results', tm('blogDetail.tocResults', 'Results'), tm('blogDetail.tocResults', 'Results')) }}</a>
+              <a href="#results" class="toc-link">{{ faqData.items.length && !faqData.lead ? t('常见问题', 'FAQ', tm('blogDetail.faq', 'FAQ'), tm('blogDetail.faq', 'FAQ')) : t('实施结果', 'Results', tm('blogDetail.tocResults', 'Results'), tm('blogDetail.tocResults', 'Results')) }}</a>
               <a href="#customer-feedback" class="toc-link">{{ t('客户反馈', 'Customer Feedback', tm('blogDetail.tocFeedback', 'Customer Feedback'), tm('blogDetail.tocFeedback', 'Customer Feedback')) }}</a>
             </nav>
           </div>
@@ -282,6 +292,36 @@ for (const series of productSeries) {
     if (m && m[1] !== model) linkTargets.push({ kw: [m[1]], path: `/products/${series.id}/${first.id}` })
   }
 }
+// FAQ 段解析：results 字段里「FAQ：/常见问题速答：/快速问答：」之后的
+// 「问题？——答案」对拆成独立条目渲染（问题/答案各起一行），
+// 标记前的引导文字保留为段落，无法配对的尾巴（如速算口诀）另起一段。
+const FAQ_MARKERS = ['常见问题速答：', '快速问答：', 'FAQ：', 'FAQ: ']
+function splitFaq(text: string): { lead: string; items: { q: string; a: string }[]; tail: string } {
+  let idx = -1, mlen = 0
+  for (const m of FAQ_MARKERS) {
+    const i = text.indexOf(m)
+    if (i >= 0 && (idx < 0 || i < idx)) { idx = i; mlen = m.length }
+  }
+  if (idx < 0) return { lead: text, items: [], tail: '' }
+  const lead = text.slice(0, idx).trim()
+  const rest = text.slice(idx + mlen)
+  const items: { q: string; a: string }[] = []
+  const tailParts: string[] = []
+  for (const chunk of rest.split(/[；;。]/)) {
+    const c = chunk.trim()
+    if (!c) continue
+    const m = c.match(/^([^？?]+[？?])[—–]+(.+)$/)
+    if (m) items.push({ q: m[1], a: m[2] })
+    else tailParts.push(c)
+  }
+  return { lead, items, tail: tailParts.join('。') }
+}
+const faqData = computed(() => {
+  if (!caseData.value) return { lead: '', items: [], tail: '' }
+  const c = caseData.value
+  return splitFaq(t(c.resultsCn, c.resultsMic, c.resultsVn || c.resultsMic, c.resultsRu))
+})
+
 function linkify(text: string): string {
   let out = text
   const used = new Set<string>()
@@ -453,6 +493,35 @@ async function handleInquiry() {
       color: darken($c-accent, 10%);
       border-bottom-color: $c-accent;
     }
+  }
+}
+
+.blog-faq {
+  margin: $s-md 0 $s-lg;
+
+  .blog-faq-item {
+    padding: $s-sm 0 $s-md;
+    border-bottom: 1px dashed rgba($c-text-secondary, 0.25);
+    &:last-child { border-bottom: none; }
+  }
+
+  p {
+    margin-bottom: $s-xs;
+    line-height: 1.8;
+  }
+
+  .blog-faq-q {
+    font-weight: 600;
+    color: $c-text-primary;
+    font-size: $fs-base;
+    &::before { content: 'Q. '; color: $c-accent; font-weight: 700; }
+  }
+
+  .blog-faq-a {
+    color: $c-text-secondary;
+    font-size: $fs-base;
+    padding-left: $s-lg;
+    &::before { content: 'A. '; color: $c-text-secondary; font-weight: 700; }
   }
 }
 
