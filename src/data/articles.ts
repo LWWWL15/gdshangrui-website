@@ -409,6 +409,7 @@ export const blogArticles: BlogArticle[] = [
     color: 'linear-gradient(135deg, #4e1b1b, #d43f3f)',
   },
   {
+    id: 9,
     slug: 'open-assembly-time-reference-table-000009',
     region: '🇨🇳 广东佛山',
     regionRu: 'Фошань, Гуандун, Китай',
