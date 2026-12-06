@@ -285,12 +285,19 @@ export function certificationPageSchemas(
     alternateName: '上锐机械',
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/logo.png`,
+    // sameAs = 本实体的身份主页（2026-11-18 第 34 轮）
+    //   ⚠️ 不放 Facebook /share/ 链接 —— 那是「分享当前页」的弹窗，不是身份页
+    sameAs: [
+      'https://www.instagram.com/shangruijx?igsh=Z2YxYnRuN3ljYnBj&utm_source=qr',
+      'https://youtube.com/@shangrui-machinery?si=StEF7rJoldH0kP0K',
+      'https://wa.me/8613929151908',
+    ],
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'No. 6, Shilong Avenue, Xintang Industrial Zone, Lunjiao Sub-district, Shunde District',
       addressLocality: 'Foshan',
       addressRegion: 'Guangdong',
-      postalCode: '528000',
+      postalCode: '528308',
       addressCountry: 'CN',
     },
     contactPoint: {
