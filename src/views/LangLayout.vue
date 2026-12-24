@@ -158,6 +158,75 @@ const pageTitleMap: Record<string, { cn: string; mic: string; vn: string; ru: st
   },
 }
 
+// ============================================
+// Description 长度保底（2026-12-24 Bing Webmaster "too short" 一次改到位）
+// 拉丁语系 >=170 字符，中文 >=110 字符（中文信息密度约为英文 1.5 倍）
+// 优先从页面已有真实内容（SEO 内容包详述 / 文章正文 / 系列介绍）补句，
+// 不足再用按语言与场景定制的站点既有口径补足，不编造参数。
+// ============================================
+const DESC_MIN_LEN: Record<'cn' | 'mic' | 'vn' | 'ru', number> = {
+  cn: 110, mic: 170, vn: 170, ru: 170,
+}
+
+const DESC_TAIL: Record<'cn' | 'mic' | 'vn' | 'ru', Record<'model' | 'static' | 'blog', string>> = {
+  cn: {
+    model: ' 上锐机械可按您的板材幅面、日产量与工艺要求定制吨位、层数及台面尺寸，CE 与 ISO9001 认证齐全，提供选型建议与产能测算。',
+    static: ' 上锐机械 2009 年投产、2013 年注册，累计交付超 10000 台套，CE 与 ISO9001 认证齐全，支持按板材幅面与日产量定制整线方案。',
+    blog: ' 上锐机械技术文章均来自一线生产与出口实践，如需按您的板材幅面、胶种与日产量核对参数，欢迎联系获取选型建议与产能测算。',
+  },
+  mic: {
+    model: ' Shang Rui Machinery customizes pressing force, layers and table size to your panel format and daily output. CE and ISO9001 certified, with sizing recommendations and output estimates based on real production conditions.',
+    static: ' Producing since 2009 and registered in 2013, Shang Rui Machinery has delivered over 10,000 machines worldwide with CE and ISO9001 certification, offering customized panel line solutions to your panel format and output.',
+    blog: ' All Shang Rui technical articles come from real shop-floor and export practice. Send us your panel size, glue type and daily output for a tailored sizing recommendation and capacity estimate.',
+  },
+  vn: {
+    model: ' Shang Rui Machinery tùy chỉnh lực ép, số lớp và kích thước bàn theo khổ ván, sản lượng ngày và yêu cầu công nghệ của bạn. Chứng nhận CE và ISO9001, tư vấn chọn máy và ước tính năng suất theo điều kiện thực tế.',
+    static: ' Sản xuất từ 2009, thành lập 2013, Shang Rui Machinery đã giao hơn 10.000 thiết bị trên toàn cầu với chứng nhận CE và ISO9001, cung cấp giải pháp dây chuyền gỗ tấm tùy chỉnh theo khổ ván và sản lượng.',
+    blog: ' Các bài kỹ thuật Shang Rui đều đến từ thực tế sản xuất và xuất khẩu. Gửi khổ ván, loại keo và sản lượng ngày của bạn để nhận tư vấn chọn máy và ước tính năng suất phù hợp.',
+  },
+  ru: {
+    model: ' Shang Rui Machinery подбирает усилие, число этажей и размер стола под формат плит и дневную производительность. Сертификаты CE и ISO9001, рекомендация по подбору и расчёт производительности по вашим условиям.',
+    static: ' Производство с 2009 года, регистрация в 2013 году: Shang Rui Machinery поставила более 10 000 единиц оборудования по всему миру, сертификаты CE и ISO9001, индивидуальные решения для линий плитной мебели.',
+    blog: ' Технические статьи Shang Rui основаны на реальном производстве и экспорте. Пришлите формат плит, тип клея и дневную производительность для подбора оборудования и расчёта мощности.',
+  },
+}
+
+function splitSentences(text: string): string[] {
+  const clean = text.replace(/\s+/g, ' ').trim()
+  return (clean.match(/[^。！？.!?；;]+[。！？.!?；;]?/g) || [])
+    .map(s => s.trim())
+    .filter(s => s.length >= 18)
+}
+
+function extendDesc(
+  desc: string,
+  routeLang: 'cn' | 'mic' | 'vn' | 'ru',
+  scene: 'model' | 'static' | 'blog',
+  sources: string[] = [],
+): string {
+  const min = DESC_MIN_LEN[routeLang]
+  let out = desc.replace(/\s+/g, ' ').trim()
+  if (out.length >= min) return out
+  for (const src of sources) {
+    if (out.length >= min) break
+    for (const sent of splitSentences(src)) {
+      if (out.includes(sent)) continue
+      const sep = routeLang === 'cn'
+        ? (/[。！？；;]$/.test(out) ? '' : '。')
+        : ' '
+      out = out + sep + sent
+      if (out.length >= min) break
+    }
+  }
+  if (out.length < min) {
+    const tail = DESC_TAIL[routeLang][scene]
+    if (!out.includes(tail.trim())) {
+      out = out + (routeLang === 'cn' && !/[。！？；;]$/.test(out) ? '。' : routeLang === 'cn' ? '' : ' ') + tail
+    }
+  }
+  return out.length > 340 ? out.slice(0, 340).trim() : out
+}
+
 // Page-specific descriptions (static pages only; product model pages are generated dynamically below)
 const pageDescMap: Record<string, { cn: string; mic: string; vn: string; ru: string }> = {
   '/': {
@@ -179,7 +248,7 @@ const pageDescMap: Record<string, { cn: string; mic: string; vn: string; ru: str
     ru: 'Полная линейка оборудования Shang Rui: горячие прессы (серия MH3848, плиты 3000×1500 мм), холодные прессы (серия MH3248, 30-250 т), многопильные станки, линии сращивания, гидравлические подъёмные столы, станки сборки дверных коробок и оригинальные запчасти. Для каждой серии — таблица сравнения моделей; усилие и число этажей подбираются под формат плит и дневную производительность.',
   },
   '/blog': {
-    cn: '上锐机械技术博客：热压机、冷压机、多片锯、拼板机的工艺参数、选型计算、故障排查与维护经验，全部来自一线生产实践，每篇都给出可直接落地的参数与检查步骤，帮助板式家具厂少走弯路。',
+    cn: '上锐机械技术博客：热压机、冷压机、多片锯、拼板机的工艺参数、吨位与层数选型计算、加热方式对比、故障排查与日常维护经验，全部来自一线生产与出口实践。每篇给出可直接落地的参数、对照表与检查步骤，帮助板式家具与胶合板厂少走选型弯路、降低能耗与废品率。',
     mic: 'SHANGRUI technical blog: process parameters, sizing calculations, troubleshooting and maintenance know-how for hot press, cold press, multi-blade saw and splicing machine. Every article comes from real production practice with actionable numbers and checklists to help panel furniture plants avoid costly mistakes.',
     vn: 'Blog kỹ thuật SHANGRUI: thông số công nghệ, tính toán chọn máy, xử lý sự cố và bảo trì máy ép nóng, ép lạnh, cưa đa lưỡi, máy ghép ván. Mỗi bài viết đều từ thực tế sản xuất với số liệu và checklist có thể áp dụng ngay.',
     ru: 'Технический блог SHANGRUI: параметры процессов, расчёты подбора, диагностика и обслуживание горячих и холодных прессов, многопильных станков и линий сращивания. Каждая статья основана на реальной практике производства с конкретными цифрами и чек-листами.',
@@ -191,50 +260,50 @@ const pageDescMap: Record<string, { cn: string; mic: string; vn: string; ru: str
     ru: 'Свяжитесь с Shang Rui Machinery для расчёта деревообрабатывающего оборудования и технической поддержки: телефон/WhatsApp +86 139-2915-1908, email, адрес фабрики и форма запроса в одном месте. Опишите формат плит, дневную производительность и требования процесса — мы подготовим конфигурацию под ваши реальные условия.',
   },
   '/tools': {
-    cn: '上锐机械在线工具中心：热压机压力计算器按板材幅面、层数与单位压力估算所需总压合力与电机功率；冷压机地面承重计算器按压机重量与台面尺寸估算地面承载力。两个工具免费使用，参数逻辑来自真实选型经验。',
+    cn: '上锐机械在线工具中心：热压机压力计算器按板材幅面、层数与单位压力估算所需总压合力与电机功率；冷压机地面承重计算器按压机重量、台面尺寸与地基条件估算所需地面承载力。两个工具免费使用，计算逻辑来自真实选型与安装经验，结果供初步评估，最终配置请结合工艺条件复核。',
     mic: 'SHANGRUI online tools center: the hot press pressure calculator estimates total press force and motor power from panel size, layer count and unit pressure; the floor load calculator estimates required floor bearing capacity from machine weight and platen size. Both are free to use, with logic built from real sizing experience.',
     vn: 'Trung tâm công cụ trực tuyến SHANGRUI: máy tính áp lực ép nóng ước tính tổng lực ép và công suất động cơ theo khổ ván, số lớp và áp suất đơn vị; máy tính tải nền ước tính sức chịu của nền theo khối lượng máy và kích thước bàn. Miễn phí, logic dựa trên kinh nghiệm chọn máy thực tế.',
     ru: 'Центр онлайн-инструментов SHANGRUI: калькулятор давления горячего пресса рассчитывает общее усилие и мощность привода по формату плит, числу слоёв и удельному давлению; калькулятор нагрузки на пол — несущую способность пола по массе станка и размеру плиты. Бесплатно, на основе реального опыта подбора оборудования.',
   },
   '/gallery': {
-    cn: '上锐机械出货现场实拍：每台木工机械的打包装柜、集装箱装车、物流运输与客户签收全程记录。热压机、冷压机、多片锯等设备发往东南亚、中东、南美等市场，真实影像可供查验设备外观与包装标准。',
+    cn: '上锐机械出货现场实拍：记录每台木工机械的车间检验、防锈打包装柜、集装箱装车、物流发运与客户签收全过程。热压机、冷压机、多片锯、拼板机等设备持续发往东南亚、中东、南美与欧洲市场，真实影像可供查验机身外观、包装标准与装柜固定方式，也欢迎预约到厂看机。',
     mic: 'Shang Rui Machinery delivery gallery: full photo records of packing, container loading, logistics and customer sign-off for every woodworking machine shipped. Hot presses, cold presses and multi-blade saws heading to Southeast Asia, the Middle East and South America - real photos you can check for machine condition and packing standards.',
     vn: 'Thư viện ảnh xuất hàng Shang Rui: ghi lại toàn bộ quá trình đóng gói, đóng container, vận chuyển và ký nhận của từng máy móc gỗ. Máy ép nóng, ép lạnh, cưa đa lưỡi vận chuyển đến Đông Nam Á, Trung Đông và Nam Mỹ - hình ảnh thực tế để khách hàng kiểm tra.',
     ru: 'Фотогалерея отгрузок Shang Rui Machinery: полные фотоотчёты об упаковке, загрузке в контейнеры, логистике и приёмке каждого станка. Горячие и холодные прессы, многопильные станки отправляются в Юго-Восточную Азию, на Ближний Восток и в Южную Америку — реальные фото для проверки состояния и упаковки.',
   },
   // 以下路径原来缺失，description 会 fallback 到首页描述
   '/products/series': {
-    cn: '上锐机械全部产品系列：热压机、冷压机、板式多片锯、拼板机、升降平台、门框组合机及备件，一站配套板式家具整线。',
+    cn: '上锐机械全部产品系列：MH3848 热压机、MH3248 冷压机（30T-250T）、板式多片锯、拼板机、升降平台、门框组合机及原厂备件。各系列附型号参数对照与选型要点，支持按板材幅面、胶种与日产量定制吨位、行程和台面尺寸，一站式配套板式家具整线，CE 与 ISO9001 认证齐全。',
     mic: 'Shang Rui Machinery full range: hot press, cold press, multi-blade saw, splicing machine, lifting platform, door frame assembly machine and spare parts for panel furniture lines.',
     vn: 'Đầy đủ dòng máy Shang Rui: máy ép nóng, ép lạnh, cưa đa lưỡi, ghép ván, bàn nâng, ráp khung cửa và phụ tùng cho dây chuyền gỗ tấm.',
     ru: 'Полный ряд оборудования Shang Rui: горячие и холодные прессы, многопильные станки, линии сращивания, подъёмные столы, станки сборки дверных коробок и запасные части.',
   },
   '/tools/pressure-calculator': {
-    cn: '热压机选型计算器：按板材幅面、层数与工艺要求估算所需压合力与电机功率，快速确定热压机规格。',
+    cn: '热压机选型计算器：按板材幅面、层数、单位压力与压板尺寸估算所需总压合力、液压缸配置及电机功率，快速缩小 MH3848 系列可选型号范围。参数逻辑来自上锐机械一线选型经验，结果供初步选型参考，最终配置请结合胶种、压板开距与日产量由工程师复核。',
     mic: 'Hot press sizing calculator: estimate required press force and motor power from panel size, layer count and process, to pick the right hot press model.',
     vn: 'Máy tính chọn máy ép nóng: ước tính lực ép và công suất động cơ theo khổ ván, số lớp và yêu cầu công nghệ, giúp xác định nhanh model máy ép nóng phù hợp với sản lượng và định mức khuôn của xưởng.',
     ru: 'Калькулятор подбора горячего пресса: расчёт усилия прессования и мощности привода по формату плиты, числу слоёв и технологии.',
   },
   '/tools/ground-pressure-calculator': {
-    cn: '冷压机地面承重计算器：按压机重量、台面尺寸与地基条件估算所需地面承载力，避免安装后地面开裂。',
+    cn: '冷压机地面承重计算器：按设备自重、台面尺寸、支腿数量与地基条件估算安装所需的地面承载力，帮助提前排查车间地坪开裂与下沉风险，尤其适用于 100T 以上大吨位 MH3248 冷压机。计算结果供初步评估，正式安装前请结合厂房地坪结构与当地规范复核。',
     mic: 'Cold press floor load calculator: estimate required floor bearing capacity from machine weight, platen size and ground condition to avoid cracking after installation.',
     vn: 'Máy tính tải nền máy ép lạnh: ước tính sức chịu của nền theo trọng lượng máy, kích thước bàn và điều kiện nền để tránh nứt nền sau lắp đặt.',
     ru: 'Калькулятор нагрузки на пол для холодного пресса: расчёт требуемой несущей способности пола по массе пресса, размеру плиты и состоянию основания.',
   },
   '/certification': {
-    cn: '上锐机械持有 CE 认证与 ISO 9001:2015 质量管理体系认证证书，证书编号、认证机构与覆盖产品系列公开可查，热压机、冷压机、板式多片锯等六大系列在列。',
+    cn: '上锐机械持有 CE 认证与 ISO 9001:2015 质量管理体系认证，证书编号、发证机构与覆盖产品系列公开可查，热压机、冷压机、板式多片锯、拼板机、门框组合机与升降平台六大系列在列。出口设备按对应标准配齐安全防护、铭牌与随机文件，可索取证书扫描件用于投标、验厂与清关核验。',
     mic: 'Shang Rui Machinery holds CE certification and ISO 9001:2015 quality management certification. Certificate numbers, issuing bodies and the covered product series — hot press, cold press, multi-blade saw, splicing machine, door frame assembly and hydraulic lifting platform — are published for verification.',
     vn: 'Shang Rui Machinery có chứng nhận CE và hệ thống quản lý chất lượng ISO 9001:2015. Số chứng nhận, cơ quan cấp và các dòng sản phẩm được chứng nhận — máy ép nóng, ép lạnh, cưa đa lưỡi, ghép ván, ráp khung cửa, bàn nâng — đều công khai để tra cứu.',
     ru: 'Shang Rui Machinery имеет сертификаты CE и системы менеджмента качества ISO 9001:2015. Номера сертификатов, выдавшие органы и охваченные серии — горячий пресс, холодный пресс, многопильный станок, пресс для сращивания, станок сборки дверных коробок и гидравлический подъёмный стол — опубликованы для проверки.',
   },
   '/privacy': {
-    cn: '上锐机械隐私政策：说明我们收集哪些信息（询盘表单、访问日志）、如何使用、保留多久，以及您在GDPR与个人信息保护法下的查询、更正、删除与复制权利。',
+    cn: '上锐机械隐私政策：说明我们收集哪些信息（询盘表单、电话与邮箱、访问日志及 Cookie）、如何使用与保留多久，是否与物流及服务方共享，以及您在 GDPR 与中国个人信息保护法下的查询、更正、删除、复制与撤回同意权利。如需行使权利或联系我们，请按页面所列电话、WhatsApp 与邮箱提交请求。',
     mic: 'Shang Rui Machinery privacy policy: what we collect (inquiry forms, server logs), how we use and retain it, and your rights to access, correct, delete or copy your data under GDPR and local data protection laws.',
     vn: 'Chính sách bảo mật của Shang Rui: chúng tôi thu thập gì (biểu mẫu tư vấn, nhật ký máy chủ), sử dụng và lưu giữ ra sao, cùng quyền truy cập, sửa, xóa hoặc sao chép dữ liệu của bạn theo GDPR và luật bảo vệ dữ liệu địa phương.',
     ru: 'Политика конфиденциальности Shang Rui: что мы собираем (формы запросов, журналы сервера), как используем и храним, и ваши права на доступ, исправление, удаление или копирование данных согласно GDPR и местным законам о защите данных.',
   },
   '/terms': {
-    cn: '上锐机械服务条款：报价与订单效力、付款方式、交货与验收、质保范围（整机12个月、液压18个月）、知识产权、责任限制与适用法律。',
+    cn: '上锐机械服务条款：说明报价单与订单的效力及有效期、付款方式与币种、交货周期与装柜验收、质保范围（整机 12 个月、液压系统 18 个月）、非标定制与备件供应规则、知识产权归属、责任限制与适用法律。下单前请核对型号参数、电压频率与验收标准，如需调整以双方书面确认为准。',
     mic: 'Shang Rui Machinery terms of service: quotation and order validity, payment terms, delivery and acceptance, warranty scope (12 months on the machine, 18 months on hydraulics), intellectual property, liability limits and governing law.',
     vn: 'Điều khoản dịch vụ của Shang Rui: hiệu lực báo giá và đơn hàng, phương thức thanh toán, giao hàng và nghiệm thu, phạm vi bảo hành (12 tháng máy, 18 tháng thủy lực), quyền sở hữu trí tuệ, giới hạn trách nhiệm và luật áp dụng.',
     ru: 'Условия использования Shang Rui: действительность предложений и заказов, способы оплаты, поставка и приёмка, объём гарантии (12 месяцев на машину, 18 на гидравлику), интеллектуальная собственность, ограничение ответственности и применимое право.',
@@ -284,17 +353,17 @@ function buildProductModelTitle(routeLang: 'cn' | 'mic' | 'vn' | 'ru', series: a
 // Priority: series description + key specs (table size, pressure, power, layers)
 // Only includes specs that actually exist in the model data
 function buildProductModelDesc(routeLang: 'cn' | 'mic' | 'vn' | 'ru', series: any, model: any): string {
+  const seriesDesc = routeLang === 'cn' ? series.descCn
+    : routeLang === 'vn' ? (series.descVn || series.descMic)
+    : routeLang === 'ru' ? (series.descRu || series.descMic)
+    : series.descMic
   const pack = getSeoPack(model.id, routeLang)
-  if (pack?.metaDesc) return pack.metaDesc
+  if (pack?.metaDesc) return extendDesc(pack.metaDesc, routeLang, 'model', [pack.description, seriesDesc])
 
   const specs = model.specs || []
   const parts: string[] = []
 
   // Series description first
-  const seriesDesc = routeLang === 'cn' ? series.descCn
-    : routeLang === 'vn' ? (series.descVn || series.descMic)
-    : routeLang === 'ru' ? (series.descRu || series.descMic)
-    : series.descMic
   if (seriesDesc) parts.push(seriesDesc)
 
   // Table size (try multiple possible key names)
@@ -323,7 +392,7 @@ function buildProductModelDesc(routeLang: 'cn' | 'mic' | 'vn' | 'ru', series: an
     getSpecValue(routeLang, specs, '层', 'Layers')
   if (layers) parts.push(routeLang === 'cn' ? layers : `(${layers})`)
 
-  return parts.join(' | ')
+  return extendDesc(parts.join(' | '), routeLang, 'model', [seriesDesc])
 }
 
 // Build product series page title: "热压机系列 | 参数与选型 | 上锐机械木工机械"
@@ -397,10 +466,10 @@ function buildProductSeriesDesc(routeLang: 'cn' | 'mic' | 'vn' | 'ru', series: a
     : routeLang === 'vn' ? (series.descVn || series.descMic)
     : routeLang === 'ru' ? (series.descRu || series.descMic)
     : series.descMic
-  if (desc && desc.length >= 120) return desc
+  if (desc && desc.length >= DESC_MIN_LEN[routeLang]) return desc
   // 短描述补通用选型/定制话术（全部来自 products.ts intro 字段的既有口径）
   const tail: Record<string, { cn: string; mic: string; vn: string; ru: string }> = {
-    cn: ' 吨位、台面尺寸与层数按您的板材幅面和日产量定制，CE 与 ISO9001 认证齐全，发往全球市场。把您的板材规格与产量要求发给我们，我们按实际工况给出选型建议和产能测算。',
+    cn: ' 吨位、台面尺寸与层数按您的板材幅面和日产量定制，CE 与 ISO9001 认证齐全，发往全球市场，支持非标定制与整线配套。把您的板材规格与产量要求发给我们，我们按实际工况给出选型建议和产能测算。',
     mic: ' Pressing force, table size and number of layers are customized to your panel format and daily output. CE and ISO9001 certified, shipped worldwide. Send us your panel specs and output requirements for a sizing recommendation with output estimates.',
     vn: ' Lực ép, kích thước bàn và số lớp tùy chỉnh theo khổ ván và sản lượng ngày của bạn. Chứng nhận CE và ISO9001, xuất khẩu toàn cầu. Gửi thông số ván và yêu cầu sản lượng để nhận tư vấn chọn máy phù hợp.',
     ru: ' Усилие, размер стола и число этажей подбираются под формат ваших плит и дневную производительность. Сертификаты CE и ISO9001, поставки по всему миру. Пришлите характеристики плит и требуемую производительность для рекомендации по подбору.',
@@ -506,28 +575,28 @@ const currentDesc = computed(() => {
   const strippedDesc = getStrippedPath()
   if (strippedDesc === '/blog') {
     const bd = {
-      cn: '上锐机械技术博客：热压机、冷压机、多片锯、拼板机的工艺参数、选型计算、故障排查与维护经验，全部来自一线生产实践，每篇都给出可直接落地的参数与检查步骤，帮助板式家具厂少走弯路。',
+      cn: '上锐机械技术博客：热压机、冷压机、多片锯、拼板机的工艺参数、吨位与层数选型计算、加热方式对比、故障排查与日常维护经验，全部来自一线生产与出口实践。每篇给出可直接落地的参数、对照表与检查步骤，帮助板式家具与胶合板厂少走选型弯路、降低能耗与废品率。',
       mic: 'SHANGRUI technical blog: process parameters, sizing calculations, troubleshooting and maintenance know-how for hot press, cold press, multi-blade saw and splicing machine. Every article comes from real production practice with actionable numbers and checklists to help panel furniture plants avoid costly mistakes.',
       vn: 'Blog kỹ thuật SHANGRUI: thông số công nghệ, tính toán chọn máy, xử lý sự cố và bảo trì máy ép nóng, ép lạnh, cưa đa lưỡi, máy ghép ván. Mỗi bài viết đều từ thực tế sản xuất với số liệu và checklist có thể áp dụng ngay.',
       ru: 'Технический блог SHANGRUI: параметры процессов, расчёты подбора, диагностика и обслуживание горячих и холодных прессов, многопильных станков и линий сращивания. Каждая статья основана на реальной практике производства с конкретными цифрами и чек-листами.',
     }
-    return routeLang === 'cn' ? bd.cn : routeLang === 'vn' ? bd.vn : routeLang === 'ru' ? bd.ru : bd.mic
+    return extendDesc(routeLang === 'cn' ? bd.cn : routeLang === 'vn' ? bd.vn : routeLang === 'ru' ? bd.ru : bd.mic, routeLang, 'blog')
   }
   const blogMatchDesc = strippedDesc.match(/^\/blog\/([a-z0-9-]+)$/)
   if (blogMatchDesc) {
     const art = blogArticles.find(a => a.slug === blogMatchDesc[1])
     if (art) {
-      return routeLang === 'cn' ? art.descCn : routeLang === 'vn' ? (art.descVn || art.descMic) : routeLang === 'ru' ? (art.descRu || art.descMic) : art.descMic
+      const raw = routeLang === 'cn' ? art.descCn : routeLang === 'vn' ? (art.descVn || art.descMic) : routeLang === 'ru' ? (art.descRu || art.descMic) : art.descMic
+      const body = routeLang === 'cn' ? art.contentCn : routeLang === 'vn' ? (art.contentVn || art.contentMic) : routeLang === 'ru' ? (art.contentRu || art.contentMic) : art.contentMic
+      return extendDesc(raw, routeLang, 'blog', [body])
     }
   }
 
   // Static page fallback
   const path = getStrippedPath()
   const descObj = pageDescMap[path] || pageDescMap['/']
-  if (routeLang === 'cn') return descObj.cn
-  if (routeLang === 'vn') return descObj.vn
-  if (routeLang === 'ru') return descObj.ru
-  return descObj.mic
+  const raw = routeLang === 'cn' ? descObj.cn : routeLang === 'vn' ? descObj.vn : routeLang === 'ru' ? descObj.ru : descObj.mic
+  return extendDesc(raw, routeLang, 'static')
 })
 
 const ogImage = computed(() => `${SITE_URL}/og-image.jpg`)
