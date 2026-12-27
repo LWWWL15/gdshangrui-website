@@ -37,10 +37,10 @@
           <!-- Article Body -->
           <div class="article-body" id="article-body">
             <h2 id="project-background">{{ t('项目背景', 'Project Background', tm('blogDetail.projectBackground', 'Project Background'), tm('blogDetail.projectBackground', 'Project Background')) }}</h2>
-            <p v-html="linkify(t(caseData.contentCn, caseData.contentMic, caseData.contentVn || caseData.contentMic, caseData.contentRu))"></p>
+            <div v-html="linkify(t(caseData.contentCn, caseData.contentMic, caseData.contentVn || caseData.contentMic, caseData.contentRu))"></div>
 
             <h2 id="solution">{{ t('解决方案', 'Solution', tm('blogDetail.solution', 'Solution'), tm('blogDetail.solution', 'Solution')) }}</h2>
-            <p v-html="linkify(t(caseData.solutionCn, caseData.solutionMic, caseData.solutionVn || caseData.solutionMic, caseData.solutionRu))"></p>
+            <div v-html="linkify(t(caseData.solutionCn, caseData.solutionMic, caseData.solutionVn || caseData.solutionMic, caseData.solutionRu))"></div>
 
             <h2 id="results">{{ faqData.items.length && !faqData.lead ? t('常见问题', 'FAQ', tm('blogDetail.faq', 'FAQ'), tm('blogDetail.faq', 'FAQ')) : t('实施结果', 'Results', tm('blogDetail.results', 'Results'), tm('blogDetail.results', 'Results')) }}</h2>
             <template v-if="faqData.items.length">
@@ -53,11 +53,14 @@
               </div>
               <p v-if="faqData.tail" v-html="linkify(faqData.tail)"></p>
             </template>
-            <p v-else v-html="linkify(t(caseData.resultsCn, caseData.resultsMic, caseData.resultsVn || caseData.resultsMic, caseData.resultsRu))"></p>
+            <div v-else v-html="linkify(t(caseData.resultsCn, caseData.resultsMic, caseData.resultsVn || caseData.resultsMic, caseData.resultsRu))"></div>
 
             <h2 id="customer-feedback">{{ t('客户反馈', 'Customer Feedback', tm('blogDetail.customerFeedback', 'Customer Feedback'), tm('blogDetail.customerFeedback', 'Customer Feedback')) }}</h2>
             <blockquote class="article-quote">
-              <p>"{{ t(caseData.feedbackCn, caseData.feedbackMic, caseData.feedbackVn || caseData.feedbackMic, caseData.feedbackRu) }}"</p>
+              <!-- 2026-12-27：feedbackXxx 改为存 HTML 正文（正文回填后），
+                   必须走 v-html；用插值会把 <p>/<ul> 转义成字面文本显示出来。
+                   外层引号去掉：正文里已有完整句子，套引号会出现 "..." 叠加。 -->
+              <div v-html="linkify(t(caseData.feedbackCn, caseData.feedbackMic, caseData.feedbackVn || caseData.feedbackMic, caseData.feedbackRu))"></div>
               <cite>— {{ customerOf(caseData) }}</cite>
             </blockquote>
           </div>
@@ -483,6 +486,61 @@ async function handleInquiry() {
     margin-bottom: $s-md;
   }
 
+  // 正文里的表格（2026-12-27 起正文存 HTML，含对照表）
+  .table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    margin: $s-md 0 $s-lg;
+    -webkit-overflow-scrolling: touch;
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: $fs-sm;
+      line-height: 1.6;
+      color: $c-text-secondary;
+    }
+
+    th, td {
+      border: 1px solid $c-border;
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: $c-bg-secondary;
+      color: $c-text-primary;
+      font-weight: $fw-semibold;
+      white-space: nowrap;
+    }
+
+    // 窄屏时首列保持可读，表格整体横向滚动而不是挤成一团
+    @media (max-width: $bp-md) {
+      table { min-width: 520px; }
+    }
+  }
+
+  // 正文自带的 h3/h5 标题（来自 HTML 正文）
+  :deep(h3), :deep(h4), :deep(h5) {
+    color: $c-text-primary;
+    margin: $s-lg 0 $s-sm;
+    line-height: 1.4;
+  }
+  :deep(h3) { font-size: $fs-lg; }
+  :deep(h4) { font-size: $fs-base; }
+  :deep(h5) { font-size: $fs-base; color: $c-text-secondary; }
+
+  // 正文里的引用块
+  :deep(blockquote) {
+    border-left: 3px solid $c-accent;
+    padding: $s-sm 0 $s-sm $s-md;
+    margin: $s-md 0;
+    color: $c-text-secondary;
+
+    p { margin-bottom: 0; }
+  }
+
   :deep(.inline-link) {
     color: $c-accent;
     text-decoration: none;
@@ -537,6 +595,24 @@ async function handleInquiry() {
     font-style: italic;
     color: $c-text-primary;
     margin-bottom: $s-sm;
+  }
+
+  // 2026-12-27：反馈正文改为 HTML 后用 div 承载，块级元素按正文排版
+  :deep(> div) {
+    p {
+      font-size: $fs-base;
+      font-style: normal;
+      line-height: 1.8;
+      color: $c-text-secondary;
+      margin-bottom: $s-sm;
+    }
+    ul {
+      margin: 0;
+      padding-left: $s-lg;
+      color: $c-text-secondary;
+      font-size: $fs-base;
+      line-height: 1.8;
+    }
   }
 
   cite {

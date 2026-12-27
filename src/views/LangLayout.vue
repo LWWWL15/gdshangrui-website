@@ -191,8 +191,25 @@ const DESC_TAIL: Record<'cn' | 'mic' | 'vn' | 'ru', Record<'model' | 'static' | 
   },
 }
 
+// 文章正文改为 HTML 存储后（2026-12-27 回填四语正文），description 补句的来源
+// 会带上 <h3>/<p>/<table> 等标签。meta description 必须是纯文本，
+// 标签混进去会被搜索引擎截断在第一个 ">" 处，因此先剥标签再取句。
+function stripHtml(text: string): string {
+  return text
+    .replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<br\s*\/?>/gi, ' ')
+    .replace(/<\/(p|div|li|tr|h[1-6]|blockquote)>/gi, ' ')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+}
+
 function splitSentences(text: string): string[] {
-  const clean = text.replace(/\s+/g, ' ').trim()
+  const clean = stripHtml(text).replace(/\s+/g, ' ').trim()
   return (clean.match(/[^。！？.!?；;]+[。！？.!?；;]?/g) || [])
     .map(s => s.trim())
     .filter(s => s.length >= 18)
@@ -587,8 +604,11 @@ const currentDesc = computed(() => {
     const art = blogArticles.find(a => a.slug === blogMatchDesc[1])
     if (art) {
       const raw = routeLang === 'cn' ? art.descCn : routeLang === 'vn' ? (art.descVn || art.descMic) : routeLang === 'ru' ? (art.descRu || art.descMic) : art.descMic
+      // 补句来源优先用纯文本摘要 summaryXxx（2026-12-27 正文改存 HTML 后新增），
+      // 其次退回正文（正文已改 HTML，会带标签，extendDesc 内部会 stripHtml）。
+      const summary = routeLang === 'cn' ? art.summaryCn : routeLang === 'vn' ? art.summaryVn : routeLang === 'ru' ? art.summaryRu : art.summaryMic
       const body = routeLang === 'cn' ? art.contentCn : routeLang === 'vn' ? (art.contentVn || art.contentMic) : routeLang === 'ru' ? (art.contentRu || art.contentMic) : art.contentMic
-      return extendDesc(raw, routeLang, 'blog', [body])
+      return extendDesc(raw, routeLang, 'blog', summary ? [summary, body] : [body])
     }
   }
 
