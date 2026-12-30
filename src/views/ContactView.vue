@@ -17,7 +17,7 @@
             <p>{{ t('通过以下方式联系我们，获取产品报价和技术支持。', 'Contact us through the following channels for product quotes and technical support.', 'Liên hệ với chúng tôi qua các kênh sau để nhận báo giá sản phẩm và hỗ trợ kỹ thuật.', 'Свяжитесь с нами любым удобным способом для получения коммерческого предложения и технической поддержки.') }}</p>
 
             <div class="info-list">
-              <div class="info-item" v-for="item in contactItems" :key="item.icon">
+              <div class="info-item" v-for="item in contactItems" :key="item.href || item.icon">
                 <div class="info-icon">{{ item.icon }}</div>
                 <div>
                   <h4>{{ t(item.labelCn, item.labelMic, item.labelVn, item.labelRu) }}</h4>
@@ -27,7 +27,8 @@
               </div>
             </div>
 
-            <div class="social-links">
+            <!-- 俄语页：FB / IG / YouTube 在俄罗斯被封禁 → 整个社媒区不显示 -->
+            <div class="social-links" v-if="!isRu">
               <h4>{{ t('关注我们', 'Follow Us', 'Theo dõi chúng tôi', 'Мы в соцсетях') }}</h4>
               <div class="social-icons">
                 <a href="https://www.facebook.com/profile.php?id=100084048816083" target="_blank" rel="noopener" class="social-btn facebook" :aria-label="t('Facebook主页', 'Facebook Page', 'Trang Facebook', 'Страница в Facebook')">
@@ -63,6 +64,11 @@
               <label for="contact-email">{{ t('邮箱', 'Email', 'Email', 'Электронная почта') }} *</label>
               <input id="contact-email" name="from_email" autocomplete="email" v-model="form.email" type="email" placeholder="your@email.com" required />
             </div>
+            <!-- 俄语客户只留邮箱 + 电话（2026-12-29 主人规则）；其他语言沿用旧表单 -->
+            <div class="form-group" v-if="isRu">
+              <label for="contact-phone">{{ t('电话', 'Phone', 'Điện thoại', 'Телефон') }} *</label>
+              <input id="contact-phone" name="from_phone" autocomplete="tel" v-model="form.phone" type="tel" :placeholder="t('您的电话', 'Your phone number', 'Số điện thoại của bạn', 'Ваш номер телефона')" required />
+            </div>
             <div class="form-group">
               <label for="contact-product">{{ t('感兴趣的产品', 'Product of Interest', 'Sản phẩm quan tâm', 'Интересующая продукция') }}</label>
               <select id="contact-product" name="product" v-model="form.product">
@@ -86,27 +92,38 @@
 </template>
 
 <script setup lang="ts">
-import { reactive, ref, onMounted } from 'vue'
+import { reactive, ref, computed, onMounted } from 'vue'
 import emailjs from '@emailjs/browser'
 import { useLang } from '@/composables/useLang'
 import { productSeries } from '@/data/products'
 
-const { t, tm } = useLang()
+const { t, lang } = useLang()
 
 onMounted(() => {
   window.scrollTo(0, 0)
 })
 
-const form = reactive({ name: '', email: '', product: '', message: '' })
+// 俄语页专用分支（2026-12-29 主人规则）：
+//   · 俄语客户只留「邮箱 + 电话」两个联系字段
+//   · WhatsApp / Facebook / Instagram / YouTube 在俄罗斯被封禁 → ru 页不出现这些渠道
+const isRu = computed(() => lang.value === 'ru')
+
+const form = reactive({ name: '', email: '', phone: '', product: '', message: '' })
 const sending = ref(false)
 const status = ref<{ type: string; msg: string } | null>(null)
 
-const contactItems = [
-  { icon: '📞', labelCn: '电话/WhatsApp', labelMic: 'Phone / WhatsApp', labelVn: 'Điện thoại / WhatsApp', labelRu: 'Телефон / WhatsApp', valueCn: '+86 139-2915-1908', valueMic: '+86 139-2915-1908', valueVn: '+86 139-2915-1908', valueRu: '+86 139-2915-1908', href: 'https://wa.me/8613929151908' },
-  { icon: '✉️', labelCn: '邮箱', labelMic: 'Email', labelVn: 'Email', labelRu: 'Электронная почта', valueCn: 'caya15@qq.com', valueMic: 'caya15@qq.com', valueVn: 'caya15@qq.com', valueRu: 'caya15@qq.com', href: 'mailto:caya15@qq.com' },
-  { icon: '✉️', labelCn: '邮箱', labelMic: 'Email', labelVn: 'Email', labelRu: 'Электронная почта', valueCn: 'shangruijx@gmail.com', valueMic: 'shangruijx@gmail.com', valueVn: 'shangruijx@gmail.com', valueRu: 'shangruijx@gmail.com', href: 'mailto:shangruijx@gmail.com' },
-  { icon: '📍', labelCn: '工厂地址', labelMic: 'Factory Address', labelVn: 'Địa chỉ nhà máy', labelRu: 'Адрес завода', valueCn: '佛山市顺德区伦教街道新塘工业区世龙大道6号', valueMic: 'No. 6, Shilong Avenue, Xintang Industrial Zone, Lunjiao Sub-district, Shunde District, Foshan, Guangdong, China', valueVn: 'Số 6, Đại lộ Shilong, Khu công nghiệp Xintang, Phường Lunjiao, Quận Shunde, Thành phố Foshan, Quảng Đông, Trung Quốc', valueRu: 'Китай, провинция Гуандун, город Фошань, район Шуньдэ, посёлок Луньцзяо, промышленная зона Сяньтан, улица Шэлун, 6', href: '' },
-]
+// 联系项：ru 页第一项用 tel:（不是 wa.me），其余语言保持原样
+const contactItems = computed(() => {
+  const phoneItem = isRu.value
+    ? { icon: '📞', labelCn: '电话', labelMic: 'Phone', labelVn: 'Điện thoại', labelRu: 'Телефон', valueCn: '+86 139-2915-1908', valueMic: '+86 139-2915-1908', valueVn: '+86 139-2915-1908', valueRu: '+86 139-2915-1908', href: 'tel:+8613929151908' }
+    : { icon: '📞', labelCn: '电话/WhatsApp', labelMic: 'Phone / WhatsApp', labelVn: 'Điện thoại / WhatsApp', labelRu: 'Телефон / WhatsApp', valueCn: '+86 139-2915-1908', valueMic: '+86 139-2915-1908', valueVn: '+86 139-2915-1908', valueRu: '+86 139-2915-1908', href: 'https://wa.me/8613929151908' }
+  return [
+    phoneItem,
+    { icon: '✉️', labelCn: '邮箱', labelMic: 'Email', labelVn: 'Email', labelRu: 'Электронная почта', valueCn: 'caya15@qq.com', valueMic: 'caya15@qq.com', valueVn: 'caya15@qq.com', valueRu: 'caya15@qq.com', href: 'mailto:caya15@qq.com' },
+    { icon: '✉️', labelCn: '邮箱', labelMic: 'Email', labelVn: 'Email', labelRu: 'Электронная почта', valueCn: 'shangruijx@gmail.com', valueMic: 'shangruijx@gmail.com', valueVn: 'shangruijx@gmail.com', valueRu: 'shangruijx@gmail.com', href: 'mailto:shangruijx@gmail.com' },
+    { icon: '📍', labelCn: '工厂地址', labelMic: 'Factory Address', labelVn: 'Địa chỉ nhà máy', labelRu: 'Адрес завода', valueCn: '佛山市顺德区伦教街道新塘工业区世龙大道6号', valueMic: 'No. 6, Shilong Avenue, Xintang Industrial Zone, Lunjiao Sub-district, Shunde District, Foshan, Guangdong, China', valueVn: 'Số 6, Đại lộ Shilong, Khu công nghiệp Xintang, Phường Lunjiao, Quận Shunde, Thành phố Foshan, Quảng Đông, Trung Quốc', valueRu: 'Китай, провинция Гуандун, город Фошань, район Шуньдэ, посёлок Луньцзяо, промышленная зона Сяньтан, улица Шэлун, 6', href: '' },
+  ]
+})
 
 // 下拉选项直接派生自产品系列数据，加新系列自动同步，不会攒出站上没有的脏选项
 const productOptions = productSeries.map(s => ({
@@ -124,14 +141,17 @@ const handleSubmit = async () => {
     // form.product 存的是系列 id，邮件标题里换成可读名称
     const chosen = productOptions.find(p => p.id === form.product)
     const productLabel = chosen ? t(chosen.cn, chosen.mic, chosen.vn, chosen.ru) : ''
+    // 俄语客户的电话要保证进到邮件正文（EmailJS 模板未加 from_phone 变量时，
+    // 多传的参数会被丢弃 —— 所以直接拼进 message）
+    const phoneLine = form.phone ? `\n\nPhone: ${form.phone}` : ''
     await emailjs.send('service_e5zylo8', 'template_bss3iza', {
       from_name: form.name,
       from_email: form.email,
       subject: productLabel ? `Product Inquiry: ${productLabel}` : 'General Inquiry',
-      message: form.message,
+      message: form.message + phoneLine,
     }, 'DiimmdKWVXVktDpKb')
     status.value = { type: 'success', msg: t('✅ 询盘已发送！我们将在24小时内回复。', '✅ Inquiry sent! We will reply within 24 hours.', '✅ Yêu cầu đã được gửi! Chúng tôi sẽ phản hồi trong vòng 24 giờ.', '✅ Запрос отправлен! Мы ответим в течение 24 часов.') }
-    form.name = ''; form.email = ''; form.product = ''; form.message = ''
+    form.name = ''; form.email = ''; form.phone = ''; form.product = ''; form.message = ''
   } catch {
     status.value = { type: 'error', msg: t('❌ 发送失败，请直接发邮件至 caya15@qq.com', '❌ Failed to send. Please email caya15@qq.com directly.', '❌ Gửi thất bại. Vui lòng gửi email trực tiếp đến caya15@qq.com', '❌ Не удалось отправить. Пожалуйста, напишите напрямую на caya15@qq.com') }
   } finally {

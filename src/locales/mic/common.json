@@ -166,6 +166,7 @@
     "toolsSubtitle": "Choose the right tool to complete calculations quickly",
     "groundPressureCalculator": "Ground Pressure Calculator",
     "groundPressureCalculatorDesc": "Calculate ground pressure based on product dimensions and weight",
+    "containerLoading": "Container Loading Simulator",
     "pressureCalculator": "Pressure Calculator",
     "pressureCalculatorDesc": "Calculate total working pressure based on cylinder specs",
     "pressureCalcTitle": "Pressure Calculator",

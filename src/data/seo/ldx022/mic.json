@@ -1,45 +1,47 @@
 {
-  "market": "us",
+  "market": "mic",
   "language": "English",
-  "languageCode": "en",
+  "languageCode": "mic",
   "productId": "ldx022",
   "productSeries": "other",
   "productSeriesName": "Saw Blade Sharpener",
-  "seoTitle": "Band saw blade sharpener LDX022 - 0.6–3 mm, 27–100 mm | Shang Rui",
-  "metaDesc": "Band saw blade sharpener LDX022, blade thickness 0.6–3 mm, blade width 27–100 mm, supplied by a woodworking machinery manufacturer in China.",
+  "seoTitle": "saw blade sharpener LDX022 - blade thickness 0.6–3 mm | Shang Rui",
+  "metaDesc": "Band saw blade sharpener LDX022 from Shang Rui handles 0.6–3 mm blade thickness and 27–100 mm blade width. Request a quote from the manufacturer.",
   "keywords": [
-    "ldx022",
-    "band saw blade sharpener",
-    "saw blade grinding machine",
-    "saw blade sharpening machine",
-    "automatic blade grinder",
-    "shang rui band saw blade sharpener",
-    "band saw blade sharpener manufacturer"
+    "LDX022 band saw blade sharpener",
+    "LDX022 saw blade grinding machine",
+    "band saw blade sharpener 1.8 kW",
+    "saw blade grinder 27-100 mm blade width",
+    "grinding wheel sharpener 26 m/s",
+    "band saw blade sharpener manufacturer export"
   ],
-  "description": "Band saw blade sharpener LDX022 from Shang Rui Machinery. blade thickness 0.6–3 mm, blade width 27–100 mm, working speed Max. 18 teeth/min Built for furniture, panel and solid wood processing, supplied with technical support, operator training and lifetime spare parts. Supplied by Shang Rui Machinery with CE certification on core models, technical support and lifetime spare parts availability.",
+  "description": "The LDX022 band saw blade sharpener restores the tooth geometry of band saw blades so that a dull blade can go back into production instead of being replaced. It handles blade thickness of 0.6–3 mm and blade width of 27–100 mm, grinds at a working speed of Max. 18 teeth/min and is driven by a 1.8 kW motor on 3-phase 380V.\n\nThe fit is decided by the blade you already own. Measure thickness and width first: anything outside 0.6–3 mm thick or 27–100 mm wide is outside what the machine addresses. The grinding wheel size is φ125 × 32 mm and it runs at a grinding wheel linear speed of 26 m/s, so the abrasive grade has to suit the tooth profile you are grinding. Coolant flow is set by a coolant pump flow rate of 50 L/min into a coolant tank capacity of 50 L, and that flow matters for heat control on carbide-tipped and bi-metal blades. The machine weight is approx. 300 kg and the machine dimensions are approx. 800×800×1380 mm, so plan the floor area and the connection to your sharpening station before the unit is delivered.\n\nShang Rui Machinery manufactures the LDX022, checks the spindle, the wheel drive and the coolant circuit before dispatch, and matches the voltage to the workshop supply. After commissioning the operator is trained on wheel dressing, the coolant adjustment and the safe handling of a band saw blade. Consumables and spare parts for the sharpening unit remain available for follow-up orders.",
   "faq": [
     {
-      "q": "What does the Saw Blade Sharpener LDX022 do?",
-      "a": "The Saw Blade Sharpener LDX022 is a saw blade sharpener built for furniture, panel and solid wood processing lines in woodworking factories."
+      "q": "Can LDX022 grind a 0.6–3 mm blade with a width of 27–100 mm?",
+      "a": "Yes. LDX022 is specified for blade thicknesses from 0.6 to 3 mm and widths from 27 to 100 mm, so it covers the common range for sharpening machine saw blades. Compare those two limits with the dimensions of the blades you plan to process before ordering. The working speed is up to 18 teeth/min, which should also be matched to your production requirements."
     },
     {
-      "q": "What are the main specifications?",
-      "a": "Key figures: blade thickness 0.6–3 mm, blade width 27–100 mm, working speed Max. 18 teeth/min. Full specifications are listed on the product page, and we can confirm the configuration for your material and output target."
+      "q": "Will the 800×800×1380 mm LDX022 fit our workshop, and what electrical supply is required?",
+      "a": "Check the available floor area and installation height against LDX022’s approximate dimensions of 800×800×1380 mm and machine weight of about 300 kg. Leave room for loading, wheel servicing, and coolant maintenance rather than treating the footprint as the full working envelope. The machine requires a 3-phase 380 V supply and has total power of 1.8 kW; confirm the site distribution and connection requirements with your electrical contractor."
     },
     {
-      "q": "Do you offer OEM or custom configurations?",
-      "a": "Yes. As a manufacturer we build to the buyer's drawings, samples or production requirements, including voltage, conveyor interface and automation level."
+      "q": "How does the 50 L/min coolant pump on LDX022 support grinding, and what should be checked after setup?",
+      "a": "LDX022 uses a coolant pump rated at 50 L/min and a coolant tank holding 50 L. After setup, fill the tank to its stated capacity, confirm the pump starts, and check that delivery reaches the grinding area without leakage or restricted flow. Also verify the wheel guard and chip removal are unobstructed, and keep the coolant level within the tank’s 50 L capacity during operation."
     },
     {
-      "q": "What warranty and after-sales support do you provide?",
-      "a": "Twelve months warranty on the machine, lifetime availability of spare parts, and engineering support for installation, commissioning and operator training."
+      "q": "How do we install, test, and accept an LDX022 with 1.8 kW total power after delivery?",
+      "a": "Position the machine on a suitable level surface and allow for its approximate 800×800×1380 mm dimensions and 300 kg weight before handling it into place. Connect it to the specified 3-phase 380 V supply, install the φ125 × 32 mm grinding wheel correctly, and verify the coolant system and its 50 L tank before starting. During acceptance, run an unloaded check and a controlled grinding test, then confirm the 18 teeth/min working-speed setting and 1.8 kW total rating against your work order."
+    },
+    {
+      "q": "Which grinding wheel and coolant service items should we prepare for LDX022?",
+      "a": "Prepare a grinding wheel matching the specified φ125 × 32 mm size and check that it is suitable for the material and the 26 m/s wheel linear-speed requirement. Confirm access to coolant for the 50 L tank and arrange a pump flow check at 50 L/min after servicing. Before operation, inspect the wheel, wheel arbor, coolant lines, tank, and guards. Keep the machine’s approximate 300 kg weight in mind when arranging lifting or repositioning support."
     }
   ],
   "altTexts": {
-    "/其他/磨齿机_LDX022_20261015_钢铁灰/磨齿机_LDX022_20261015_钢铁灰 _up(2)_001.webp": "Saw Blade Sharpener LDX022 steel grey, front view, full machine",
-    "/其他/磨齿机_LDX022_20261015_钢铁灰/磨齿机_LDX022_20261015_钢铁灰_up(1)_001.webp": "Saw Blade Sharpener LDX022 steel grey, side view, full machine",
-    "/其他/磨齿机_LDX022_20261015_钢铁灰/磨齿机_LDX022_20261015_钢铁灰_up(2)_001.webp": "Saw Blade Sharpener LDX022 steel grey, side view, full machine",
-    "/其他/磨齿机_LDX022_20261015_钢铁灰/磨齿机_LDX022_20261015_钢铁灰_up_001.webp": "Saw Blade Sharpener LDX022 steel grey, rear view, full machine"
+    "/other/saw-blade-sharpener_LDX022_20261015_steel-grey/saw-blade-sharpener_LDX022_20261015_steel-grey_up(2)_001.webp": "Shang Rui LDX022 saw blade sharpener showing a toothed saw blade, grinding wheel head, guide rail, coolant hose, control panel, and chip collection bin below.",
+    "/other/saw-blade-sharpener_LDX022_20261015_steel-grey/saw-blade-sharpener_LDX022_20261015_steel-grey_up(1)_001.webp": "Shang Rui LDX022 saw blade sharpener in front view, showing the grinding wheel, lift table, motor, button panel, and chip discharge mechanism in white, black, gray, and green.",
+    "/other/saw-blade-sharpener_LDX022_20261015_steel-grey/saw-blade-sharpener_LDX022_20261015_steel-grey_up_001.webp": "Shang Rui LDX022 saw blade sharpener in three-quarter view, showing the grinding unit, work lamp, button control panel, metal guide rails, and blade positioning table."
   },
-  "urlSlug": "ldx022"
+  "urlSlug": "band-saw-blade-sharpener-ldx022-125mm-wheel"
 }

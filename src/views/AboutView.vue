@@ -93,7 +93,8 @@
             <div class="location-item">
               <span class="location-icon">📞</span>
               <div>
-                <h4>{{ t('电话 / WhatsApp', 'Phone / WhatsApp', 'Điện thoại / WhatsApp', 'Телефон / WhatsApp') }}</h4>
+                <!-- 俄语页：WhatsApp 在俄罗斯被封禁 → 标签只写电话（2026-12-29 主人规则） -->
+                <h4>{{ isRu ? t('电话', 'Phone', 'Điện thoại', 'Телефон') : t('电话 / WhatsApp', 'Phone / WhatsApp', 'Điện thoại / WhatsApp', 'Телефон / WhatsApp') }}</h4>
                 <a href="tel:+8613929151908">+86 139-2915-1908</a>
               </div>
             </div>
@@ -112,8 +113,11 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useLang } from '@/composables/useLang'
-const { t, tm } = useLang()
+const { t, tm, lang } = useLang()
+// 俄语页：WhatsApp 在俄罗斯被封禁（2026-12-29 主人规则）
+const isRu = computed(() => lang.value === 'ru')
 
 const certs = [
   { icon: '📋', name: 'CE Certificate', descCn: '符合欧盟机械安全指令', descMic: 'Compliant with EU Machinery Safety Directive', vn: 'Chứng nhận CE', vnDesc: 'Phù hợp với Chỉ thị An toàn Máy móc EU', ru: 'Сертификат CE', descRu: 'Соответствие Директиве ЕС по безопасности машин и оборудования' },

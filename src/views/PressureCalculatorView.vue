@@ -407,7 +407,7 @@ function fmtArea(cm2: number): string {
   background: $c-accent;
   color: #ffffff;
   padding: $s-2xl 0 $s-xl;
-  padding-top: calc($s-2xl + 60px);  // Extra space for fixed header
+  padding-top: calc($s-2xl + 90px);  // Extra space for fixed header
   text-align: center;
 
   h1 { font-size: $fs-2xl; font-weight: $fw-extrabold; margin-bottom: $s-sm; color: white; }

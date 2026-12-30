@@ -1,42 +1,45 @@
 {
-  "market": "us",
+  "market": "mic",
   "language": "English",
-  "languageCode": "en",
+  "languageCode": "mic",
   "productId": "mj153-20250516",
   "productSeries": "other",
   "productSeriesName": "Single Blade Saw",
-  "seoTitle": "Single blade saw machine MJ153 - 305mm, 85mm | Shang Rui",
-  "metaDesc": "Single blade saw machine MJ153, blade diameter 305mm, max processing thickness 85mm, supplied by a woodworking machinery manufacturer in China.",
+  "seoTitle": "single blade saw MJ153 - blade diameter 305mm | Shang Rui",
+  "metaDesc": "Single blade saw machine MJ153 from Shang Rui, with blade diameter 305mm and max processing thickness 85mm. Request a quote for your woodworking line.",
   "keywords": [
-    "mj153",
-    "single blade saw machine",
-    "wood rip saw",
-    "circular saw machine",
-    "single blade rip saw",
-    "shang rui single blade saw machine",
-    "single blade saw machine manufacturer"
+    "MJ153 single blade saw machine",
+    "305mm single blade saw machine",
+    "wood rip saw 85mm thickness",
+    "single blade saw machine 7.5kW",
+    "circular saw machine 3700r/min",
+    "woodworking rip saw supplier"
   ],
-  "description": "Single blade saw machine MJ153 from Shang Rui Machinery. blade diameter 305mm, max processing thickness 85mm, cutting width 360mm Built for furniture, panel and solid wood processing, supplied with technical support, operator training and lifetime spare parts. Supplied by Shang Rui Machinery with CE certification on core models, technical support and lifetime spare parts availability.",
+  "description": "The MJ153 single blade saw rips and cross-cuts solid wood and panel in small joinery shops and at the preparation stage of a furniture line. It has a blade diameter of 305mm, a max processing thickness of 85mm and a cutting width of 360mm, with a spindle speed of 3700r/min on a spindle diameter of 25.4mm.\n\nFit is judged on the workpiece. The blade diameter of 305mm and the max processing thickness of 85mm decide what the machine will cut through, and the cutting width of 360mm tells you how wide a board the fence can hold. The spindle speed of 3700r/min on a spindle diameter of 25.4mm is what drives the cut, and the feeding speed of 12-32m/min is set by a 0.75kW feeding motor against a 7.5kW main motor, giving a total power of 8.25kW. The table size of 1500×950mm is where the stock rests, and overall dimensions of 1600×1050×1500mm with a weight of approx. 750kg make it a machine a single operator can move around a workshop.\n\nShang Rui Machinery manufactures the MJ153 and inspects the spindle, the blade arbor and the feed drive before it leaves the factory. Commissioning covers the first cut and the fence setting for the stock you run, and the operator is trained on feeding, on the guard and on changing the blade. Blades, the feed motor parts and the spindle spares are available as spare parts for follow-up orders.",
   "faq": [
     {
-      "q": "What does the Single Blade Saw MJ153 do?",
-      "a": "The Single Blade Saw MJ153 is a single blade saw built for furniture, panel and solid wood processing lines in woodworking factories."
+      "q": "Can the MJ153 cut an 85mm workpiece with its 305mm blade?",
+      "a": "Yes, the MJ153 is rated for a maximum processing thickness of 85mm and uses a 305mm blade diameter. For selection checks, compare your thickest solid-wood workpiece with the 85mm limit, and confirm the machine’s 360mm cutting width is sufficient for the required cut width. Actual cutting performance should be verified with your material and blade condition."
     },
     {
-      "q": "What are the main specifications?",
-      "a": "Key figures: blade diameter 305mm, max processing thickness 85mm, cutting width 360mm. Full specifications are listed on the product page, and we can confirm the configuration for your material and output target."
+      "q": "Does the MJ153 fit a 1600×1050mm installation area and require an 8.25kW supply?",
+      "a": "The MJ153 has overall dimensions of 1600×1050×1500mm and a total power of 8.25kW. Use the 1600×1050mm footprint to check your available floor area, allowing extra clearance around the machine, and use the 8.25kW total power figure when assessing the electrical installation. The main motor is rated at 7.5kW, while the feeding motor is 0.75kW."
     },
     {
-      "q": "Do you offer OEM or custom configurations?",
-      "a": "Yes. As a manufacturer we build to the buyer's drawings, samples or production requirements, including voltage, conveyor interface and automation level."
+      "q": "How can the MJ153’s 12–32m/min feeding speed be coordinated with downstream work?",
+      "a": "The MJ153 feeding speed is adjustable from 12–32m/min, allowing you to match the feed rate to the cutting process and the handling rhythm of the next production step. For process planning, select a speed within that range for the workpiece material and then verify feed consistency during trial cuts. The 85mm maximum processing thickness remains the key limit for thick workpieces."
     },
     {
-      "q": "What warranty and after-sales support do you provide?",
-      "a": "Twelve months warranty on the machine, lifetime availability of spare parts, and engineering support for installation, commissioning and operator training."
+      "q": "What settings should be checked when commissioning the MJ153 with its 3700r/min spindle?",
+      "a": "After delivery, check the 3700r/min spindle speed setting, the 25.4mm spindle diameter, and the blade installation before starting. With the 305mm blade and 360mm cutting width, confirm the setup matches the intended workpiece and measure the machine’s alignment and feed operation. Record the 12–32m/min feeding range, then perform a controlled test cut before normal production."
+    },
+    {
+      "q": "What MJ153 specifications should I provide when ordering replacement parts or requesting support?",
+      "a": "Provide the model MJ153 and the relevant specifications from its specification sheet when contacting a supplier or support service: 305mm blade diameter, 25.4mm spindle diameter, 3700r/min spindle speed, 7.5kW main motor, and 0.75kW feeding motor. These identifiers help the service team confirm the correct machine configuration and prepare compatible replacement parts."
     }
   ],
   "altTexts": {
-    "/其他/其他_单片锯_MJ153_20250516_灰白/单片锯_MJ153_20250516_灰白_up_001.webp": "Single Blade Saw MJ153 grey and white, front view, full machine"
+    "/other/other_single-blade-saw_MJ153_20250516_grey-white/single-blade-saw_MJ153_20250516_grey-white_up_001.webp": "Shang Rui MJ153 single blade saw with a light gray body and red saw head, featuring a lift table, blade cutting area, handwheel feed, push button control panel, and front access door."
   },
-  "urlSlug": "mj153"
+  "urlSlug": "single-blade-saw-machine-mj153-305mm"
 }

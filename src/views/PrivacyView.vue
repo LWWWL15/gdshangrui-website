@@ -55,7 +55,8 @@
           <div class="contact-box">
             <p><strong>{{ t('佛山市顺德区上锐机械有限公司', 'Foshan Shunde Shangrui Machinery Co., Ltd.', 'Công ty TNHH Máy móc Shang Rui, Quận Shunde, Triều Châu', 'Foshan Shunde Shangrui Machinery Co., Ltd.') }}</strong></p>
             <p>{{ t('地址：中国广东省佛山市顺德区伦教街道新塘工业区世龙大道6号', 'Address: No. 6 Shelong Avenue, Xintang Industrial Zone, Lunjiao Town, Shunde District, Foshan, Guangdong, China', 'Địa chỉ: Số 6 đường Thế Long, khu công nghiệp Tân Đường, thị trấn Lunjiao, quận Shunde, Triều Châu, Quảng Đông, Trung Quốc', 'Адрес: Китай, провинция Гуандун, город Фошань, район Шуньдэ, посёлок Луньцзяо, промышленная зона Сяньтан, улица Шэлун, 6') }}</p>
-            <p>{{ t('电话 / WhatsApp：', 'Phone / WhatsApp: ', 'Điện thoại / WhatsApp: ', 'Телефон / WhatsApp: ') }}<a href="tel:+8613929151908">+86 139-2915-1908</a></p>
+            <!-- 俄语页：WhatsApp 在俄罗斯被封禁 → 标签只写电话（2026-12-29 主人规则） -->
+            <p>{{ isRu ? t('电话：', 'Phone: ', 'Điện thoại: ', 'Телефон: ') : t('电话 / WhatsApp：', 'Phone / WhatsApp: ', 'Điện thoại / WhatsApp: ', 'Телефон / WhatsApp: ') }}<a href="tel:+8613929151908">+86 139-2915-1908</a></p>
             <p>{{ t('在线联系：', 'Contact form: ', 'Liên hệ trực tuyến: ', 'Форма обратной связи: ') }}<router-link :to="'/' + lang + '/contact'">{{ t('联系页面', 'Contact page', 'trang liên hệ', 'страница контактов') }}</router-link></p>
           </div>
         </div>
@@ -65,8 +66,11 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useLang } from '@/composables/useLang'
 const { t, lang } = useLang()
+// 俄语页：WhatsApp 在俄罗斯被封禁（2026-12-29 主人规则）
+const isRu = computed(() => lang.value === 'ru')
 </script>
 
 <style lang="scss" scoped>

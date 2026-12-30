@@ -166,6 +166,7 @@
     "toolsSubtitle": "选择合适的工具快速完成计算",
     "groundPressureCalculator": "地面承重计算器",
     "groundPressureCalculatorDesc": "根据产品尺寸与重量，计算对地面的压强",
+    "containerLoading": "装柜模拟器",
     "pressureCalculator": "压力换算表",
     "pressureCalculatorDesc": "根据油缸规格与数量，自动换算工作压力",
     "pressureCalcTitle": "压力换算表",

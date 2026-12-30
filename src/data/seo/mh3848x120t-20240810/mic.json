@@ -1,42 +1,45 @@
 {
-  "market": "us",
+  "market": "mic",
   "language": "English",
-  "languageCode": "en",
+  "languageCode": "mic",
   "productId": "mh3848x120t-20240810",
   "productSeries": "hot-press",
   "productSeriesName": "Hot Press",
-  "seoTitle": "Hot press machine MH3848x120T - 3000×1300mm, 150mm | Shang Rui",
-  "metaDesc": "Hot press machine MH3848x120T, table size 3000×1300mm, opening distance 150mm, for plywood, veneer and melamine lamination. Factory direct from China.",
+  "seoTitle": "bottom-up pressing hot press MH3848x120T - platen 3000×1300mm | Shang Rui",
+  "metaDesc": "Shang Rui hot press machine MH3848x120T with 3000×1300mm table size and 150mm opening distance, for plywood, veneer and melamine lamination. Request a quote.",
   "keywords": [
-    "mh3848x120t",
-    "hot press machine",
-    "plywood hot press machine",
-    "multi layer hot press",
-    "veneer hot press machine",
-    "shang rui hot press machine",
-    "hot press machine manufacturer"
+    "MH3848x120T hot press machine",
+    "3000×1300mm veneer hot press",
+    "120T hot press machine manufacturer",
+    "2 layer plywood hot press",
+    "120°C hot press machine supplier",
+    "MH3848x120T hot press wholesale"
   ],
-  "description": "Hot press machine MH3848x120T from Shang Rui Machinery. table size 3000×1300mm, opening distance 150mm, max pressure 120TDesigned for plywood, veneer and melamine face lamination, this hot press delivers even heat across the platens for consistent bonding and a stable surface finish. Supplied by Shang Rui Machinery with CE certification on core models, technical support and lifetime spare parts availability.",
+  "description": "The MH3848x120T hot press presses veneer, plywood and decorative panel in a furniture plant, where heat and pressure have to be applied evenly across the stack to get a flat board and a reliable glue line. It has a press plate size of 3000×1300mm, a max working pressure of 120T, a max temperature of 120°C and a working layers of 2 Layers, with bottom-up pressing and an opening distance of 150mm.\n\nSizing it comes down to the panel. The press plate size of 3000×1300mm tells you the largest board the press covers in one cycle, and the max working pressure of 120T against the max temperature of 120°C is what drives the glue line properly rather than cooking the face. The working layers of 2 Layers is the stack height this build is configured for, so a thicker order has to be split. The pressing direction of bottom-up pressing puts the pressure from below, which suits stacking onto an existing panel, and the opening distance of 150mm sets how far the platens separate when the press opens. The machine ships with EPE stretch film wrapping.\n\nShang Rui Machinery manufactures the MH3848x120T and checks the heating tubes, the hydraulic system and the platens before shipment. CE certification is available on this hot press model, and the conformity documentation travels with the machine. Commissioning covers the first heat-up and the pressure setting for the material you run, and the operator is trained on loading, on the temperature control and on releasing a pressed board. Heating tubes, seals and the hydraulic spares for this two-layer build are held as spare parts.",
   "faq": [
     {
-      "q": "What platen size does the Hot Press MH3848x120T have?",
-      "a": "Each platen measures the rated platen size, sized for common plywood and panel formats."
+      "q": "Can MH3848x120T handle 3000×1300mm boards with two layers?",
+      "a": "Yes. MH3848x120T has a press plate size of 3000×1300mm and is configured for 2 working layers, making it suitable for two-layer panel pressing within those plate dimensions. Before ordering, compare your finished panel dimensions, stack thickness, and required layer count with these figures, and check that loading and unloading access suits your production layout."
     },
     {
-      "q": "What temperature and pressure can it run at?",
-      "a": "Maximum pressing pressure is rated and the heating range is room temp to 120C, covering standard veneer and melamine lamination work."
+      "q": "Will the 150mm opening and bottom-up pressing fit my MH3848x120T line?",
+      "a": "The MH3848x120T provides a 150mm opening distance and uses bottom-up pressing, so material enters and exits through the upper working area while the press force is applied upward from below. During layout review, verify that your panel stack and loading clearance are compatible with the 150mm opening and that the machine base and hydraulic connections can be positioned according to the bottom-up arrangement."
     },
     {
-      "q": "Is the heating even across the platen?",
-      "a": "Yes. Dual inlet and outlet heating pipes are evenly distributed to keep the platen surface at a uniform temperature, which is what keeps the bond consistent."
+      "q": "How should I control panel quality with the 120T and 120°C settings on MH3848x120T?",
+      "a": "Use the 120T maximum working pressure and the 120°C maximum temperature as the upper limits of the process, not as settings for every stack. Confirm pressing time and pressure against the material and adhesive requirements before production. The 2-layer configuration should also match the board build, while the 3000×1300mm plate size defines the usable panel envelope for your inspection and handling plan."
     },
     {
-      "q": "Can this machine be customised for a full production line?",
-      "a": "Yes. We configure layer count, platen size and pressure to match your board format and output target, and supply the matching hydraulic station."
+      "q": "What should I check when commissioning the MH3848x120T after delivery?",
+      "a": "After positioning and connecting the MH3848x120T, check the bottom-up pressing mechanism, the 150mm opening, and clear access for 3000×1300mm panels. Verify that the press can be loaded and unloaded safely with the specified 2-layer configuration, then confirm the control settings for the 120T working pressure and 120°C maximum temperature. Carry out material trials and inspect bonding consistency before production release."
+    },
+    {
+      "q": "How is the MH3848x120T packed, and where should I go for technical support?",
+      "a": "The MH3848x120T is supplied with EPE stretch film wrapping, so inspect the machine and its covered components for movement or impact damage when the packaging is removed. Keep the model reference MH3848x120T in your service correspondence and provide the machine’s 3000×1300mm plate size, 150mm opening distance, and 120T pressure rating when requesting technical support or replacement-part guidance."
     }
   ],
   "altTexts": {
-    "/热压机/热压机_MH3848x120T_20240810_红蓝白/热压机_MH3848x120T_20240810_红蓝白_up_001.webp": "Hot Press MH3848x120T red and blue, front view, full machine"
+    "/hot-press/hot-press_MH3848x120T_20240810_red-blue-white/hot-press_MH3848x120T_20240810_red-blue-white_up_001.webp": "Shang Rui MH3848x120T hot press with roller conveyor, safety mesh guard, support frame, and roller assemblies in white, blue, red, and gray."
   },
-  "urlSlug": "mh3848x120t"
+  "urlSlug": "bottom-up-hot-press-machine-mh3848x120t-3000x1300mm"
 }

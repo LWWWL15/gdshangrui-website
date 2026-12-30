@@ -1,42 +1,46 @@
 {
-  "market": "us",
+  "market": "mic",
   "language": "English",
-  "languageCode": "en",
+  "languageCode": "mic",
   "productId": "e1825",
   "productSeries": "lifting-platform",
   "productSeriesName": "Lifting Platform",
-  "seoTitle": "Hydraulic lift table E1825 - 3T, 2000×1450mm | Shang Rui",
-  "metaDesc": "Hydraulic lift table E1825, load capacity 3T, table size 2000×1450mm, for panel handling in woodworking lines. Factory direct from China.",
+  "seoTitle": "hydraulic lift table E1825 - capacity 3T, deck 2000×1450mm | Shang Rui",
+  "metaDesc": "Shang Rui hydraulic lift table E1825 for panel handling, with a 2000×1450mm deck and 150-1000mm lifting range. Request a factory-direct quote.",
   "keywords": [
-    "e1825",
-    "hydraulic lift table",
-    "scissor lift table woodworking",
-    "panel lifting table",
-    "hydraulic elevating table",
-    "shang rui hydraulic lift table",
-    "hydraulic lift table manufacturer"
+    "E1825 hydraulic lift table",
+    "E1825 lifting platform",
+    "3T hydraulic elevating table",
+    "2000×1450mm lifting platform",
+    "150-1000mm scissor lift table",
+    "hydraulic lift table supplier"
   ],
-  "description": "Hydraulic lift table E1825 from Shang Rui Machinery. load capacity 3T, table size 2000×1450mm, lifting height 150-1000mm Scissor-type hydraulic lifting table for moving heavy panels between machines in a woodworking line, matched to conveyor and machine heights. Supplied by Shang Rui Machinery with CE certification on core models, technical support and lifetime spare parts availability.",
+  "description": "The E1825 lifting platform is a scissor-type hydraulic table used to raise and lower panels between machines in a panel processing workshop. With a Type E deck, a 3T rated load capacity and a lifting height of 150-1000mm, it carries full stacks of plywood, MDF or solid wood panels and hands them off at the working height of the next station.\n\nSizing it means checking the load first. The 3T rated load capacity covers a full pallet of panels, so compare it against the combined weight of the stack, the fixture and the parts being moved rather than the panel alone. The table size is 2000×1450mm, which has to clear the panel length you handle, and the lifting range of 150-1000mm lets the deck drop to a 150mm deck height to match roller lines and press infeed. The E-type deck leaves a fork access channel underneath, so a forklift or pallet truck can load and unload directly, and the platform can work as an automatic infeed station with the pusher, compensating pick-up height sheet by sheet. Because the height can be continuously fine-tuned during feeding, one operator can adjust it while the line keeps running.\n\nShang Rui Machinery builds the E1825, checks it before shipment and matches its interfaces to the equipment it will work with. Commissioning covers the lift, the limit switches and the table motion, and the operating team is trained on the position control, the emergency stop and the overload protection before handover. Spare parts for the hydraulic and control sections stay available for the working life of the platform.",
   "faq": [
     {
-      "q": "What load can the Lifting Platform E1825 carry?",
-      "a": "Rated load capacity is 3T, which covers full stacks of plywood, MDF or solid wood panels in normal panel handling."
+      "q": "Will the E1825’s 3T load capacity suit a saw line handling 2000×1450mm plywood panels?",
+      "a": "For selection, compare the panel material and total lifting load with the E1825’s 3T capacity. The 2000×1450mm table matches the stated panel size, but the combined weight of the workpiece, handling equipment, and any fixtures must remain within 3T. Confirm the actual panel and accessory weights before ordering."
     },
     {
-      "q": "What is the table size and lifting range?",
-      "a": "The platform measures 2000×1450mm with a lifting height of 150-1000mm, so it can be set to match the working height of a saw, sander or CNC router on your line."
+      "q": "Does the E1825’s 2000×1450mm platform fit the available position between the saw and sander?",
+      "a": "Check the installation area against the E1825’s 2000×1450mm table size, allowing clearance around the platform for loading, unloading, and maintenance access. Also verify that the operating floor is level and stable. This footprint identifies the nominal table dimensions; final site layout should reflect the access space needed at the working height."
     },
     {
-      "q": "How is the table controlled?",
-      "a": "Control options include foot pedal, button and PLC integration with the line, with limit switches and overload protection as standard."
+      "q": "Can the E1825 support level transfers of 2000×1450mm panels using its 150-1000mm lifting range?",
+      "a": "The E1825’s 150-1000mm lifting range lets you set the transfer height to match the saw or sander working surface. For a 2000×1450mm panel, confirm that both stations can support the full panel length and that the combined handling load stays within the 3T capacity. Adjust the height for alignment before starting the transfer."
     },
     {
-      "q": "Can it be combined with a conveyor line?",
-      "a": "Yes. It can be built with a roller deck or chain conveyor platform so panels transfer between machines without manual lifting."
+      "q": "How can I verify the E1825’s 150-1000mm lifting travel and 2000×1450mm table during installation?",
+      "a": "After delivery, place the unit on a level, stable floor and check that the full 150-1000mm lifting travel operates smoothly. Measure the 2000×1450mm table to confirm its working area, then test the controls without a load. Before production use, set the table at the required station height and verify that it holds position securely."
+    },
+    {
+      "q": "What replacement parts should I identify for the E1825’s 3T lifting platform and 2000×1450mm table?",
+      "a": "When requesting parts or service, provide the E1825 model and describe the component tied to its rated lifting function. Include the 3T load capacity and 2000×1450mm table dimensions in the service record so the supplier can confirm the correct configuration. Supply clear photographs and details of the fault, and ask for guidance on compatible replacement parts."
     }
   ],
   "altTexts": {
-    "/升降平台/升降平台_E1825_20201027_橙色/升降平台_E1825_20201027_橙色 (1)_up_001.webp": "Lifting Platform E1825 orange, front view, full machine"
+    "/lifting-platform/lifting-platform_E1825_20201027_orange/lifting-platform_E1825_20201027_orange (1)_up_001.webp": "E1825 scissor lift table with an orange frame, control panel, electrical cabinet, foot pedal, and safety guard in a factory workshop.",
+    "/splicing-machine-bg.webp": "Shang Rui E1825 lifting platform for industrial sheet metal processing, featuring feed rollers, press plates, support rails, motor assembly, and control panel in a factory workshop."
   },
-  "urlSlug": "e1825"
+  "urlSlug": "hydraulic-lift-table-e1825-3t"
 }

@@ -23,6 +23,7 @@ export const routes: RouteRecordRaw[] = [
       { path: 'tools', component: () => import('@/views/ToolsView.vue') },
       { path: 'tools/pressure-calculator', component: () => import('@/views/PressureCalculatorView.vue') },
       { path: 'tools/ground-pressure-calculator', component: () => import('@/views/GroundPressureCalculator.vue') },
+      { path: 'tools/container-loading', component: () => import('@/views/ContainerLoadingView.vue') },
       { path: '404', component: () => import('@/views/NotFoundView.vue') },
       { path: 'gallery', component: () => import('@/views/GalleryView.vue') },
       { path: 'certification', component: () => import('@/views/CertificationView.vue') },

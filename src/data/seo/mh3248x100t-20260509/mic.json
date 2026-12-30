@@ -1,44 +1,47 @@
 {
-  "market": "us",
+  "market": "mic",
   "language": "English",
-  "languageCode": "en",
+  "languageCode": "mic",
   "productId": "mh3248x100t-20260509",
   "productSeries": "cold-press",
   "productSeriesName": "Cold Press",
-  "seoTitle": "Cold press machine MH3248x100T - 4000×2200mm, 6 Pcs | Shang Rui",
-  "metaDesc": "Cold press machine MH3248x100T, table size 4000×2200mm, number of cylinders 6 Pcs, for plywood and veneer pre-pressing. Factory direct from China.",
+  "seoTitle": "cold press with 2200mm wide table MH3248x100T - table 4000×2200mm | Shang Rui",
+  "metaDesc": "Shang Rui cold press machine MH3248x100T with a 4000×2200mm table and 100T pressing force, supplied as a factory-direct solution for panel production.",
   "keywords": [
-    "mh3248x100t",
-    "cold press machine",
-    "plywood cold press machine",
-    "hydraulic cold press",
-    "veneer cold press machine",
-    "shang rui cold press machine",
-    "cold press machine manufacturer"
+    "MH3248x100T cold press machine",
+    "100T hydraulic cold press machine",
+    "4000×2200mm plywood cold press",
+    "cold press machine 5.5kW hydraulic motor",
+    "6 cylinder cold press supplier",
+    "100T cold press machine manufacturer"
   ],
-  "description": "Cold press machine MH3248x100T from Shang Rui Machinery. table size 4000×2200mm, number of cylinders 6 Pcs, max pressure 100TBuilt for plywood and veneer production lines, this hydraulic cold press applies uniform pressure to glue-wiped veneer stacks before the hot press stage, improving board flatness and reducing rejects. Supplied by Shang Rui Machinery with CE certification on core models, technical support and lifetime spare parts availability.",
+  "description": "The MH3248x100T cold press glues and presses oversized plywood and panel stacks, where a single platen has to cover a panel that would otherwise need two press cycles. It has a table size of 4000×2200mm, 6 Pcs cylinders and a max pressure of 100T, with a stroke height of 1300mm, a hydraulic motor power of 5.5kW and a feed motor power of 2.2kW.\n\nThe fit is decided by the panel you produce. The table size of 4000×2200mm sets the largest sheet covered in one press, and the max pressure of 100T delivered by 6 Pcs cylinders is what keeps a heavy stack flat while the adhesive sets. The stroke height of 1300mm governs the platen travel, so loading a glued stack and closing the press takes one movement rather than a manual lift at the platen edge. The feed motor power of 2.2kW is what moves material in and out of the press, which matters when the table is this wide and the panel is heavy.\n\nShang Rui Machinery manufactures the MH3248x100T and inspects the cylinders, the feed drive and the hydraulic circuit before it leaves the factory. CE certification can be issued for this cold press, and the paperwork is handed over on delivery. Commissioning covers the first press cycle, the feed sequence and the glue and gap settings for the panel thickness you run, and the operator is trained on loading, on the emergency stop and on releasing a pressed stack. Seals, feed drive parts and the hydraulic spares for this wide-table version are held as spare parts.",
   "faq": [
     {
-      "q": "What is the maximum pressing pressure of the Cold Press MH3248x100T?",
-      "a": "The Cold Press MH3248x100T delivers up to 100T of pressing force, which covers standard plywood and veneer panel sizes."
+      "q": "Can the 4000×2200mm table on MH3248x100T accommodate full-size panels for cold pressing?",
+      "a": "The 4000×2200mm table gives you a defined working envelope for comparing panel length and width before ordering. Measure the largest panel, including any required edge clearance, and verify it fits within 4000×2200mm rather than relying on nominal table size alone. Also confirm the workpiece and press arrangement will suit the machine’s 100T maximum pressure and 1300mm stroke height."
     },
     {
-      "q": "What size of board can this cold press handle?",
-      "a": "The working table measures 4000×2200mm, so standard plywood board sizes fit directly for pre-pressing glued veneer stacks."
+      "q": "What site-power and operating conditions should be verified for the 5.5kW hydraulic motor on MH3248x100T?",
+      "a": "Check that the electrical installation can support the 5.5kW hydraulic motor under the expected duty cycle, including the starting load of the hydraulic pump. Confirm the 2.2kW feed motor has a suitable independent supply and protection arrangement. Site review should also account for the 100T hydraulic system, the 4000×2200mm working footprint, and safe access around the table and cylinders."
     },
     {
-      "q": "What power supply does this machine need?",
-      "a": "It runs on 380V/415V three-phase, the standard three-phase industrial supply used in most woodworking factories."
+      "q": "How does the 1300mm stroke height influence panel positioning for cold pressing on MH3248x100T?",
+      "a": "Use the 1300mm stroke height to determine the usable vertical positioning range of the press table. Check that the intended panel stack, tooling, and required platen clearance can be accommodated within that range. Position the workpiece centrally on the 4000×2200mm table, then verify the closing gap and alignment against the machine’s 100T maximum pressure before production."
     },
     {
-      "q": "Does Shang Rui supply spare parts and after-sales support?",
-      "a": "Yes. Spare parts are available for the life of the machine, and our engineers support installation, commissioning and operator training."
+      "q": "How should the 100T, six-cylinder hydraulic system on MH3248x100T be commissioned before acceptance?",
+      "a": "Commission the six-cylinder hydraulic system progressively: confirm all six cylinders are connected and responsive, inspect the pipes and fittings for leaks, and verify smooth pressure buildup without abnormal noise or drift. Test the hydraulic motor at its rated 5.5kW and the feed motor at 2.2kW, then check table movement through the full 1300mm stroke. Record functional checks for the 4000×2200mm table and 100T pressure indication."
+    },
+    {
+      "q": "Which wear parts and after-sales records should I request for the six-cylinder system on MH3248x100T?",
+      "a": "Request the recommended inspection items for the six-cylinder arrangement, including cylinder seals, seals and fittings associated with the hydraulic circuit, and feed-system wear components. The supplier should identify service intervals, lubricant or hydraulic-fluid requirements, and replacement part references for the 5.5kW hydraulic motor and 2.2kW feed motor. Also obtain commissioning reports, pressure-test records, and a serial-linked spare-parts list for MH3248x100T."
     }
   ],
   "altTexts": {
-    "/冷压机/冷压机_MH3248x100T_20260509_黄白/冷压机_MH3248x100T_20260509_黄白 (1)_up_001.webp": "Cold Press MH3248x100T yellow and white, front view, full machine",
-    "/冷压机/冷压机_MH3248x100T_20260509_黄白/冷压机_MH3248x100T_20260509_黄白 (3)_up_001.webp": "Cold Press MH3248x100T yellow and white, side view, full machine",
-    "/冷压机/冷压机_MH3248x100T_20260509_黄白/冷压机_MH3248x100T_20260509_黄白 (4)_up_001.webp": "Cold Press MH3248x100T yellow and white, rear view, full machine"
+    "/cold-press/cold-press_MH3248x100T_20260509_yellow-white/cold-press_MH3248x100T_20260509_yellow-white (1)_up_001.webp": "Shang Rui MH3248x100T cold press machine with a white, yellow, gray, and black frame, upper platen, lower platform, hydraulic hoses, and control panel.",
+    "/cold-press/cold-press_MH3248x100T_20260509_yellow-white/cold-press_MH3248x100T_20260509_yellow-white (3)_up_001.webp": "Shang Rui MH3248x100T cold press machine with vertical support columns, press platens, yellow crossbeam, base frame, and hydraulic hoses in a factory workshop.",
+    "/cold-press/cold-press_MH3248x100T_20260509_yellow-white/cold-press_MH3248x100T_20260509_yellow-white (4)_up_001.webp": "Shang Rui MH3248x100T cold press with control panel, roller conveyor, transparent safety panels, yellow press plates, and support legs in a factory workshop."
   },
-  "urlSlug": "mh3248x100t"
+  "urlSlug": "large-table-cold-press-machine-mh3248x100t-4000x2200mm"
 }

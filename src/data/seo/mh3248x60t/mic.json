@@ -1,43 +1,46 @@
 {
-  "market": "us",
+  "market": "mic",
   "language": "English",
-  "languageCode": "en",
+  "languageCode": "mic",
   "productId": "mh3248x60t",
   "productSeries": "cold-press",
   "productSeriesName": "Cold Press",
-  "seoTitle": "Cold press machine MH3248x60T - 1000×800mm, 1000mm | Shang Rui",
-  "metaDesc": "Cold press machine MH3248x60T, table size 1000×800mm, opening distance 1000mm, for plywood and veneer pre-pressing. Factory direct from China.",
+  "seoTitle": "compact cold press MH3248x60T - table 1000×800mm, pressure 60T | Shang Rui",
+  "metaDesc": "Shang Rui is the manufacturer and supplier of the MH3248x60T cold press machine. Request a price quote for the 1000×800mm table and 1000mm opening.",
   "keywords": [
-    "mh3248x60t",
-    "cold press machine",
-    "plywood cold press machine",
-    "hydraulic cold press",
-    "veneer cold press machine",
-    "shang rui cold press machine",
-    "cold press machine manufacturer"
+    "MH3248x60T cold press machine",
+    "60T hydraulic cold press machine",
+    "1000×800mm cold press machine",
+    "1000mm stroke cold press machine",
+    "4kW hydraulic cold press supplier",
+    "cold press machine manufacturer export"
   ],
-  "description": "Cold press machine MH3248x60T from Shang Rui Machinery. table size 1000×800mm, opening distance 1000mm, max pressure 60TBuilt for plywood and veneer production lines, this hydraulic cold press applies uniform pressure to glue-wiped veneer stacks before the hot press stage, improving board flatness and reducing rejects. Supplied by Shang Rui Machinery with CE certification on core models, technical support and lifetime spare parts availability.",
+  "description": "The MH3248x60T cold press glues and presses small panel stacks and laminated components in a furniture or joinery workshop. It has a table size of 1000×800mm, a max pressure of 60T from 2 Pcs cylinders and a stroke height of 1000mm, driven by a hydraulic motor power of 4kW.\n\nThe board you run decides the machine. The table size of 1000×800mm covers a cabinet panel or a batch of smaller parts in one cycle, and the max pressure of 60T from 2 Pcs cylinders is what holds that stack flat while the adhesive sets. The stroke height of 1000mm governs the platen travel, so a glued stack can be loaded and the press closed in one movement instead of a manual lift at the platen edge. The hydraulic motor power of 4kW is sized to this tonnage, so the machine stays responsive on short cycles rather than idling between jobs.\n\nShang Rui Machinery manufactures the MH3248x60T and inspects the cylinders, the platen surface and the hydraulic circuit before it leaves the factory. This cold press supports CE certification, and the conformity documentation is supplied as standard. The handover includes a first press cycle, the glue and gap settings for the panel thickness you run, and operator training on loading, on the emergency stop and on releasing a pressed stack. Seals, the plunger parts and the hydraulic fittings for this two-cylinder build are available as spare parts for follow-up orders.",
   "faq": [
     {
-      "q": "What is the maximum pressing pressure of the Cold Press MH3248x60T?",
-      "a": "The Cold Press MH3248x60T delivers up to 60T of pressing force, which covers standard plywood and veneer panel sizes."
+      "q": "Is MH3248x60T the right choice for 1000×800mm panels with a 60T capacity requirement?",
+      "a": "Confirm that the panel fits the 1000×800mm table and that your required forming load does not exceed the 60T maximum pressure. The machine has a 1000mm stroke height, so check the required working height and movement against this value before ordering. Its hydraulic system uses 2 cylinders and a 4kW hydraulic motor, which define the configuration to compare with your application."
     },
     {
-      "q": "What size of board can this cold press handle?",
-      "a": "The working table measures 1000×800mm, so standard plywood board sizes fit directly for pre-pressing glued veneer stacks."
+      "q": "What site conditions should be prepared for MH3248x60T with its 1000×800mm table and 4kW hydraulic motor?",
+      "a": "Reserve an installation area that accommodates the 1000×800mm table and provides the required operating clearance for the 1000mm stroke height. Confirm the available electrical supply and hydraulic connection requirements against the 4kW hydraulic motor rating. Also verify that the 2-cylinder system can be positioned and serviced safely, and provide access for panel handling and maintenance around the machine."
     },
     {
-      "q": "What power supply does this machine need?",
-      "a": "It runs on 380V/415V three-phase, the standard three-phase industrial supply used in most woodworking factories."
+      "q": "Can MH3248x60T maintain panel quality while applying up to 60T over a 1000mm stroke?",
+      "a": "The 60T maximum pressure and 1000mm stroke height establish the machine’s working limits, so set the process pressure and stroke according to your panel material and tooling rather than assuming maximum output is appropriate for every job. Use the 1000×800mm table to support the intended panel format and verify flat positioning. The 2-cylinder hydraulic arrangement provides the basis for consistent pressure distribution, while actual panel quality should be confirmed through sample testing."
     },
     {
-      "q": "Does Shang Rui supply spare parts and after-sales support?",
-      "a": "Yes. Spare parts are available for the life of the machine, and our engineers support installation, commissioning and operator training."
+      "q": "How should MH3248x60T be installed, adjusted, and accepted for its 1000×800mm table and 1000mm stroke?",
+      "a": "After delivery, check the model identification as MH3248x60T, inspect the 1000×800mm table, and verify that the stroke movement corresponds to the specified 1000mm stroke height. Confirm the hydraulic unit is configured with 2 cylinders and a 4kW motor, then perform controlled movement and pressure checks. During acceptance, run representative workpieces and compare the achieved operating result with the agreed process requirements, documenting any required adjustments."
+    },
+    {
+      "q": "What maintenance parts and technical support details should be recorded for MH3248x60T with its 2-cylinder, 4kW hydraulic system?",
+      "a": "Prepare the maintenance and support request using the exact configuration: a 1000×800mm table, 60T maximum pressure, 1000mm stroke height, 2 cylinders, and a 4kW hydraulic motor. Request the supplier’s recommended seals, filters, lubricants, inspection items, and spare-parts references for this configuration, together with the correct technical contact and service procedure. Keep the machine model and these specifications together when arranging consumables or support."
     }
   ],
   "altTexts": {
-    "/冷压机/冷压机_MH3248x60T_20261013_绿白/冷压机_MH3248x60T_20261013_绿白_up(2)_001.webp": "Cold Press MH3248x60T green and white, front view, full machine",
-    "/冷压机/冷压机_MH3248x60T_20261013_绿白/冷压机_MH3248x60T_20261013_绿白_up(3)_001.webp": "Cold Press MH3248x60T green and white, side view, full machine"
+    "/cold-press/cold-press_MH3248x60T_20261013_green-white/cold-press_MH3248x60T_20261013_green-white_up(2)_001.webp": "Shang Rui MH3248x60T cold press in a factory workshop, featuring a control panel, press column, safety guard, emergency stop buttons, and rotary dial in white, green, red, and gray.",
+    "/cold-press/cold-press_MH3248x60T_20261013_green-white/cold-press_MH3248x60T_20261013_green-white_up(3)_001.webp": "Shang Rui MH3248x60T cold press machine with a press frame, four vertical guide columns, blue sliding panels, control panel, and pressure gauge in white, red, blue, and green."
   },
-  "urlSlug": "mh3248x60t"
+  "urlSlug": "compact-cold-press-machine-mh3248x60t-1000x800mm"
 }

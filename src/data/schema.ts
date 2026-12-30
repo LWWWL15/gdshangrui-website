@@ -23,6 +23,26 @@ export function langPrefix(lang: Lang): string {
   return '/' + lang
 }
 
+/**
+ * Organization.sameAs —— 本实体的身份主页。
+ *
+ * 2026-11-18 第 34 轮：改成真实身份页
+ *   ⚠️ 不放 Facebook /share/ 链接 —— 那是「分享当前页」的弹窗，不是身份页
+ *
+ * 2026-12-29 主人规则（俄语市场）：WhatsApp / Facebook / Instagram / YouTube / Telegram
+ *   在俄罗斯**全部封禁** → ru 页的 sameAs 里一个都不能留，否则爬虫与 AI 会把俄语站
+ *   关联到俄罗斯用户打不开的身份页上。目前无俄区可用渠道（VK 无法注册）→ ru 返回空数组。
+ *   cn / mic / vn 保持原样。
+ */
+export function sameAsForLang(lang: Lang): string[] {
+  if (lang === 'ru') return []
+  return [
+    'https://www.instagram.com/shangruijx?igsh=Z2YxYnRuN3ljYnBj&utm_source=qr',
+    'https://youtube.com/@shangrui-machinery?si=StEF7rJoldH0kP0K',
+    'https://wa.me/8613929151908',
+  ]
+}
+
 /** 语言的 BCP-47 标记 */
 export function langTag(lang: Lang): string {
   return lang === 'cn' ? 'zh-CN' : lang === 'vn' ? 'vi' : lang === 'ru' ? 'ru' : 'en'
@@ -285,13 +305,8 @@ export function certificationPageSchemas(
     alternateName: '上锐机械',
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/logo.png`,
-    // sameAs = 本实体的身份主页（2026-11-18 第 34 轮）
-    //   ⚠️ 不放 Facebook /share/ 链接 —— 那是「分享当前页」的弹窗，不是身份页
-    sameAs: [
-      'https://www.instagram.com/shangruijx?igsh=Z2YxYnRuN3ljYnBj&utm_source=qr',
-      'https://youtube.com/@shangrui-machinery?si=StEF7rJoldH0kP0K',
-      'https://wa.me/8613929151908',
-    ],
+    // sameAs = 本实体的身份主页（2026-11-18 第 34 轮；2026-12-29 按语言过滤）
+    sameAs: sameAsForLang(lang),
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'No. 6, Shilong Avenue, Xintang Industrial Zone, Lunjiao Sub-district, Shunde District',

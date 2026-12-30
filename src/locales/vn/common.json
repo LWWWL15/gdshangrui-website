@@ -166,6 +166,7 @@
     "toolsSubtitle": "Chọn công cụ phù hợp để hoàn thành tính toán nhanh chóng",
     "groundPressureCalculator": "Máy tính áp suất mặt đất",
     "groundPressureCalculatorDesc": "Tính áp suất mặt đất dựa trên kích thước và trọng lượng sản phẩm",
+    "containerLoading": "Mô phỏng xếp container",
     "pressureCalculator": "Bảng chuyển đổi áp suất",
     "pressureCalculatorDesc": "Tự động chuyển đổi áp suất làm việc dựa trên thông số và số lượng xi-lanh",
     "pressureCalcTitle": "Bảng chuyển đổi áp suất",

@@ -8,6 +8,9 @@ import type { DealerSeries } from '@/data/dealerProducts'
 const route = useRoute()
 const lang = computed(() => (route.params.lang as string) || 'cn')
 
+// 俄语页：WhatsApp 在俄罗斯被封禁 → 改电话直达（2026-12-29 主人规则）
+const isRu = computed(() => lang.value === 'ru')
+
 // 系列名按当前语言
 function seriesName(s: DealerSeries): string {
   const map: Record<string, string> = {
@@ -36,10 +39,13 @@ const contact = {
   email: 'caya15@qq.com',
 }
 
+// 俄语页：WhatsApp 在俄罗斯被封禁 → 联系条改走电话（2026-12-29 主人规则）
+const phoneHref = computed(() => (isRu.value ? 'tel:+8613929151908' : contact.whatsapp))
+
 const text = computed(() => {
   const L = lang.value
   return {
-    phoneLabel: L === 'cn' ? '电话 / WhatsApp' : 'Phone / WhatsApp',
+    phoneLabel: L === 'ru' ? 'Телефон' : L === 'cn' ? '电话 / WhatsApp' : 'Phone / WhatsApp',
     emailLabel: L === 'cn' ? '邮箱' : 'Email',
     empty: L === 'cn' ? '该系列产品整理中' : 'Products coming soon',
   }
@@ -61,7 +67,7 @@ useHead({
           <span class="bar-name-en">FOSHAN SHUNDE SHANGRUI MACHINERY CO., LTD.</span>
         </div>
         <div class="bar-contact">
-          <a :href="contact.whatsapp" target="_blank" rel="noopener" class="bar-item">
+          <a :href="phoneHref" target="_blank" rel="noopener" class="bar-item">
             <span class="bar-label">{{ text.phoneLabel }}</span>
             <span class="bar-value">{{ contact.phone }}</span>
           </a>

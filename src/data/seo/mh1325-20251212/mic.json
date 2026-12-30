@@ -5,11 +5,44 @@
   "productId": "mh1325-20251212",
   "productSeries": "splicing-machine",
   "productSeriesName": "Splicing Machine",
-  "seoTitle": "Splicing Machine MH1325 - 2500×1250mm Table, 10-100mm Panel Thickness | Shang Rui",
-  "metaDesc": "Splicing machine MH1325 with a 2500×1250mm table for panels 1900-2400mm long and 1120-1220mm wide, splicing thickness 10-100mm, opening 400mm. Top pressure 30T (2 cylinders) plus side pressure 60T (8 cylinders), complete with gantry unloading and 300 splicing clamps, 4kW / 380V. Designed for joining rotary-cut core veneer, face veneer and plywood cores: edge trimming, gluing, joining and cut-to-size are done automatically, replacing manual lay-up and significantly raising yield. Factory direct from Shang Rui; joining width and thickness ranges customizable to your material list.",
-  "keywords": [],
-  "description": "",
-  "faq": [],
-  "altTexts": {},
-  "urlSlug": "splicing-machine"
+  "seoTitle": "finger joint press 300 clamps MH1325 - max panel thickness 100mm | Shang Rui",
+  "metaDesc": "The MH1325 splicing machine handles 10-100mm panels on a 2500×1250mm table, helping core-panel makers improve layout consistency and labor planning.",
+  "keywords": [
+    "MH1325 splicing machine",
+    "2500×1250mm splicing machine supplier",
+    "1900-2400mm board splicing machine",
+    "1120-1220mm panel splicing machine",
+    "100mm max panel thickness splicing machine",
+    "30T top press cold press machine manufacturer"
+  ],
+  "description": "The MH1325 splicing machine joins short offcuts into long continuous panels, which lets a panel maker turn leftover strips and cut-down pieces into usable core and face material instead of scrapping them. It works on a table size of 2500×1250mm and takes boards 1900-2400mm long and 1120-1220mm wide, with a board weight of ≤200kg and a panel thickness range from 10mm to 100mm.\n\nMatching it to your material starts with the panel you produce. The max panel thickness 100mm and min panel thickness 10mm set the thickness band the machine presses, while the opening of 400mm defines how the workpiece enters the press. The top press force is 30T delivered by 2×D80/60×550mm top cylinders, and the side press force is 60T from 8×HOB63×150LA side cylinders, so a board weighing up to ≤200kg is held firmly while the joint is formed. The configuration includes beam-saw cutting, 300 panel clamps, anti-rust paint and 2 air guns, and the machine draws 4kW on 380V 50HZ 3P.\n\nShang Rui Machinery builds the MH1325, checks the cylinders, the clamps and the pneumatic line before shipment, and matches the machine to the conveyor interface and the feeding direction on your line. Commissioning covers the press stroke, the glue application point and the clamp layout for the board sizes you actually run, and the operator is trained on feeding and on the safe release of a finished panel. Spare parts for the cylinders, the clamps and the air circuit remain available for follow-up orders.",
+  "faq": [
+    {
+      "q": "Can MH1325 handle a 2500×1250mm table with workpieces weighing up to 200kg?",
+      "a": "Yes. The MH1325 table size is 2500×1250mm, and its stated board-weight limit is ≤200kg. Before ordering, confirm that the workpiece dimensions fit the 2500×1250mm table and that the estimated panel weight does not exceed 200kg. Also verify that the material can be positioned safely for beam-saw cutting and clamping."
+    },
+    {
+      "q": "Will a 380V 50HZ 3P supply match the MH1325’s electrical requirements?",
+      "a": "The MH1325 is rated for 380V, 50HZ, three-phase power, with a 4kW motor. Check that the installation point provides all three phases at the stated voltage and frequency, and that the local distribution system can carry the 4kW load. Use appropriate electrical protection and have a qualified electrician confirm the connection before commissioning."
+    },
+    {
+      "q": "Can MH1325 process panels from 10mm to 100mm for downstream joining?",
+      "a": "The MH1325 has a minimum panel thickness of 10mm and a maximum of 100mm. Use these limits when assessing whether your panels fit the press system; panels outside that range should not be assumed to be supported. Its 30T top press and 60T side press provide the clamping force for the specified thickness range, followed by beam-saw cutting to the required size."
+    },
+    {
+      "q": "How should the MH1325’s 300 clamps and 400mm opening be verified during setup and acceptance?",
+      "a": "During installation and acceptance, verify the 300 panel clamps are present, secure, and evenly positioned. Check the 400mm opening for clear, repeatable operation, and confirm the machine operates on the 2500×1250mm table. After setup, test a representative workpiece within the 10–100mm thickness range and inspect clamping, cutting, and finishing consistency."
+    },
+    {
+      "q": "Which consumables and support items should be arranged for the MH1325’s 1900–2400mm board length?",
+      "a": "Arrange consumables according to the expected workload for boards measuring 1900–2400mm long and 1120–1220mm wide, including suitable cutting and maintenance items. Confirm access to 2 air guns for pneumatic support and check the 8×HOB63×150LA side-cylinder system for service needs. The standard configuration also includes anti-rust paint and 300 panel clamps."
+    }
+  ],
+  "altTexts": {
+    "/拼板机/拼板机_MH1325_20251212_黄白/拼板机_MH1325_20251212_黄白_up(1)_001.webp": "MH1325 splicing machine with an industrial gantry frame, featuring gantry columns, an overhead beam, roller tables, and a warning sign in white, yellow, gray, and black.",
+    "/拼板机/拼板机_MH1325_20251212_黄白/拼板机_MH1325_20251212_黄白_up(2)_001.webp": "Shang Rui MH1325 splicing machine roller conveyor assembly with pneumatic cylinders, support frame, guide rails, and electrical cables in a factory workshop.",
+    "/拼板机/拼板机_MH1325_20251212_黄白/拼板机_MH1325_20251212_黄白_up(2)_002.webp": "MH1325 splicing machine in a factory workshop, featuring a roller table, control panel, pressure gauges, roller supports, and drive assembly in white, red, black, and yellow.",
+    "/door-frame-bg.webp": "Shang Rui MH1325 splicing machine with a vacuum table, pneumatic cylinders, red frame rails, green support arms, and control valves."
+  },
+  "urlSlug": "finger-joint-press-machine-mh1325-10-100mm"
 }

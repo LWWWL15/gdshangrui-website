@@ -24,8 +24,10 @@
         <div class="footer-col contact-col">
           <a href="tel:+8613929151908">+86 139-2915-1908</a>
           <a href="mailto:caya15@qq.com">caya15@qq.com</a>
-          <a href="https://wa.me/8613929151908" target="_blank">WhatsApp</a>
-          <div class="social-icons">
+          <!-- 俄语页：WhatsApp 在俄罗斯被封禁 → 该链接不渲染 -->
+          <a v-if="!isRu" href="https://wa.me/8613929151908" target="_blank">WhatsApp</a>
+          <!-- 俄语页：FB / IG / YouTube 在俄罗斯被封禁 → 整个社媒区不渲染 -->
+          <div class="social-icons" v-if="!isRu">
             <a href="https://www.facebook.com/profile.php?id=100084048816083" target="_blank" rel="noopener" class="social-icon fb" :aria-label="t('Facebook', 'Facebook',  'Facebook',  'Facebook')">
               <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
                 <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.883v2.27h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
@@ -68,6 +70,9 @@ import { useLang } from '@/composables/useLang'
 
 const { lang, setLang, t, tm, switchLang } = useLang()
 const year = new Date().getFullYear()
+
+// 俄语页专用：WhatsApp / FB / IG / YouTube 在俄罗斯被封禁（2026-12-29 主人规则）
+const isRu = computed(() => lang.value === 'ru')
 
 const navItems = computed(() => {
   const prefix = `/${lang.value}`

@@ -2,7 +2,9 @@
   <header class="header" :class="{ scrolled: isScrolled }">
     <!-- Top Info Bar (always visible, sticky) -->
     <div class="header-top-bar">
-      <a href="https://wa.me/8613929151908" target="_blank">{{ t('WA +86 139-2915-1908 (UTC+8) 8:00 - 22:00', 'WA +86 139-2915-1908 (UTC+8) 8:00 - 22:00', 'WA +86 139-2915-1908 (UTC+8) 8:00 - 22:00 (Giờ Việt Nam 7:00 - 21:00)', 'WA +86 139-2915-1908 (UTC+8) 8:00 - 22:00') }}</a>
+      <!-- 俄语页：WhatsApp 在俄罗斯被封禁 → 顶栏改电话直达 -->
+      <a v-if="isRu" href="tel:+8613929151908">{{ t('电话 +86 139-2915-1908 (UTC+8) 8:00 - 22:00', 'Phone +86 139-2915-1908 (UTC+8) 8:00 - 22:00', 'Điện thoại +86 139-2915-1908 (UTC+8) 8:00 - 22:00', 'Телефон +86 139-2915-1908 (UTC+8) 8:00 - 22:00') }}</a>
+      <a v-else href="https://wa.me/8613929151908" target="_blank">{{ t('WA +86 139-2915-1908 (UTC+8) 8:00 - 22:00', 'WA +86 139-2915-1908 (UTC+8) 8:00 - 22:00', 'WA +86 139-2915-1908 (UTC+8) 8:00 - 22:00 (Giờ Việt Nam 7:00 - 21:00)', 'WA +86 139-2915-1908 (UTC+8) 8:00 - 22:00') }}</a>
     </div>
 
     <div class="container header-inner">
@@ -22,7 +24,8 @@
         </router-link>
 
         <!-- Social Icons -->
-        <div class="header-social-icons">
+        <!-- 俄语页：Facebook / Instagram / YouTube 在俄罗斯被封禁 → 整个社媒区不渲染 -->
+        <div class="header-social-icons" v-if="!isRu">
           <a href="https://www.facebook.com/profile.php?id=100084048816083" target="_blank" rel="noopener" class="header-social-icon fb" :aria-label="'Facebook'">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
           </a>
@@ -151,6 +154,9 @@ const { lang, t, tm, switchLang } = useLang()
 const isScrolled = ref(false)
 const mobileOpen = ref(false)
 const hoverDropdown = ref<string | null>(null)
+
+// 俄语页专用：WhatsApp / FB / IG / YouTube 在俄罗斯被封禁（2026-12-29 主人规则）
+const isRu = computed(() => lang.value === 'ru')
 let hoverLeaveTimer: ReturnType<typeof setTimeout> | null = null
 const mobileExpandedDropdown = ref<string | null>(null)
 const router = useRouter()
@@ -228,6 +234,7 @@ const navItems = computed(() => {
       navKey: 'tools',
       children: [
         { path: `${prefix}/tools/ground-pressure-calculator`, navKey: 'tools.groundPressureCalculator' },
+        { path: `${prefix}/tools/container-loading`, navKey: 'tools.containerLoading' },
         { path: `${prefix}/tools/pressure-calculator`, navKey: 'tools.pressureCalculator' },
       ]
     },

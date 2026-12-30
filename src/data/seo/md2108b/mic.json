@@ -1,43 +1,46 @@
 {
-  "market": "us",
+  "market": "mic",
   "language": "English",
-  "languageCode": "en",
+  "languageCode": "mic",
   "productId": "md2108b",
   "productSeries": "other",
   "productSeriesName": "Tenon Cutting Machine",
-  "seoTitle": "Tenon cutting machine MD2108B - Single Rail Heavy Duty, 5 Discs | Shang Rui",
-  "metaDesc": "Tenon cutting machine MD2108B, number of blades 5 Discs, guide rail length 1900mm, supplied by a woodworking machinery manufacturer in China.",
+  "seoTitle": "tenon cutting machine MD2108B - rail length 1900mm | Shang Rui",
+  "metaDesc": "Tenon cutting machine MD2108B by Shang Rui, a China-based manufacturer: Single Rail Heavy Duty, 5 Discs and 1900mm guide rail length. Request a quote.",
   "keywords": [
-    "md2108b",
-    "tenon cutting machine",
-    "CNC tenon machine",
-    "wood tenoner machine",
-    "mortise and tenon machine",
-    "shang rui tenon cutting machine",
-    "tenon cutting machine manufacturer"
+    "MD2108B wood tenon cutting machine",
+    "1900mm guide rail tenon cutting machine",
+    "1000×600mm push table wood tenoner",
+    "80mm max tenon length cutting machine",
+    "9.2kW spindle tenon machine supplier",
+    "6000r/min wood tenoning machine manufacturer"
   ],
-  "description": "Tenon cutting machine MD2108B from Shang Rui Machinery. structure Single Rail Heavy Duty, number of blades 5 Discs, guide rail length 1900mm Built for furniture, panel and solid wood processing, supplied with technical support, operator training and lifetime spare parts. Supplied by Shang Rui Machinery with CE certification on core models, technical support and lifetime spare parts availability.",
+  "description": "The MD2108B tenon cutting machine produces mortise and tenon joints in solid wood components for frame, door and cabinet work. Its single rail heavy duty structure carries 5 Discs on a guide rail length of 1900mm, cutting tenons up to 80mm long and 110mm high with a max blade diameter of 250mm.\n\nThe machine is selected by the joint you need to produce. Max tenon length 80mm and tooth joint height 110mm define the envelope of the tenon it can machine, and the push table size is 1000×600mm sets how wide a workpiece the operator can bring to the cutting station. The spindle runs at a spindle speed of 6000r/min on a 30mm spindle diameter, driven by a 9.2kW motor on 380V 50Hz 3PH supply. Overall dimensions are approx. 1900×1000×1400mm and the approximate weight is 400kg, so the floor and the feed direction on either side of the rail should be planned before the machine is set in place.\n\nShang Rui Machinery manufactures the MD2108B and inspects the spindle, the clamping and the blade arbor before it leaves the factory. Commissioning covers the first cut, the blade change procedure and the dust extraction connection, and the operator is trained on setting the cut depth and the feed rate for each tenon size. Spare parts for the spindle, the bearings and the clamp remain available for follow-up orders.",
   "faq": [
     {
-      "q": "What does the Tenon Cutting Machine MD2108B do?",
-      "a": "The Tenon Cutting Machine MD2108B is a tenon cutting machine built for furniture, panel and solid wood processing lines in woodworking factories."
+      "q": "Can the MD2108B handle 1900mm stock on its 1900mm guide rail, and what tenon dimensions are available?",
+      "a": "The MD2108B has a 1900mm guide rail, so its listed stock-handling capacity is anchored to that length. It can form a maximum tenon of 80mm long, with a tooth-joint height of 110mm. Confirm that your workpiece fits the 1900mm working envelope and that the required tenon does not exceed the 80mm maximum before selecting the machine."
     },
     {
-      "q": "What are the main specifications?",
-      "a": "Key figures: structure Single Rail Heavy Duty, number of blades 5 Discs, guide rail length 1900mm. Full specifications are listed on the product page, and we can confirm the configuration for your material and output target."
+      "q": "What floor space and three-phase supply should be reserved for the 400kg MD2108B?",
+      "a": "Allow an installation footprint of approximately 1900×1000mm, based on the MD2108B’s overall dimensions, while accounting for safe access around the approximately 400kg machine. Its electrical supply is 380V, 50Hz, three-phase, powered by a 9.2kW motor. Verify the site’s phase arrangement, voltage, frequency, and connection requirements before delivery."
     },
     {
-      "q": "Do you offer OEM or custom configurations?",
-      "a": "Yes. As a manufacturer we build to the buyer's drawings, samples or production requirements, including voltage, conveyor interface and automation level."
+      "q": "How does the MD2108B’s five-disc arrangement relate to its 80mm tenon and 110mm joint height?",
+      "a": "The MD2108B uses five discs in a single-rail heavy-duty structure to process the workpiece. Its maximum tenon length is 80mm, while the specified tooth-joint height is 110mm. These two figures define the intended cutting geometry; they are not interchangeable. Check your drawing against both limits before setting up the cut."
     },
     {
-      "q": "What warranty and after-sales support do you provide?",
-      "a": "Twelve months warranty on the machine, lifetime availability of spare parts, and engineering support for installation, commissioning and operator training."
+      "q": "What should be checked on the MD2108B’s 30mm spindle and 6000r/min drive during initial setup?",
+      "a": "During commissioning of the MD2108B, verify the 30mm spindle specification, confirm the drive is set for 6000r/min, and check that the five-disc assembly runs without abnormal vibration or interference. Also confirm the 1900mm guide rail alignment, the 1000×600mm push table position, and the 380V, 50Hz three-phase supply before production testing."
+    },
+    {
+      "q": "Which blade and spindle checks are appropriate for the MD2108B’s 250mm maximum blade diameter?",
+      "a": "For the MD2108B, verify that every fitted disc does not exceed the 250mm maximum blade diameter and that the disc set matches the five-disc configuration. Check the 30mm spindle fit and confirm the 6000r/min setting during a no-load run. If wear, imbalance, or unusual noise appears, stop and inspect the discs, spindle mounting, and related drive components before use."
     }
   ],
   "altTexts": {
-    "/其他/出榫机_MD2108B_20250214_蓝白/出榫机_MD2108B_20250214_蓝白_up(1)_001.webp": "Tenon Cutting Machine MD2108B blue and white, front view, full machine",
-    "/其他/出榫机_MD2108B_20250214_蓝白/出榫机_MD2108B_20250214_蓝白_up(2)_001.webp": "Tenon Cutting Machine MD2108B blue and white, side view, full machine"
+    "/other/tenon-cutting_MD2108B_20250214_blue-white/tenon-cutting_MD2108B_20250214_blue-white_up(1)_001.webp": "Shang Rui MD2108B tenon cutting machine with a milling spindle, red clamping head, vertical cylinder, orange pneumatic hoses, and feed roller table, in teal, red, silver, and white.",
+    "/other/tenon-cutting_MD2108B_20250214_blue-white/tenon-cutting_MD2108B_20250214_blue-white_up(2)_001.webp": "MD2108B tenon cutting machine detail with a white and green body, red clamping head, milling motor, roller table, pneumatic cylinders, orange coiled hose, and control box."
   },
-  "urlSlug": "md2108b"
+  "urlSlug": "tenon-cutting-machine-md2108b-1900mm-rail"
 }

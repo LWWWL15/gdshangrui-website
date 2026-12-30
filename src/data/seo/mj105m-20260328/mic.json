@@ -1,43 +1,46 @@
 {
-  "market": "us",
+  "market": "mic",
   "language": "English",
-  "languageCode": "en",
+  "languageCode": "mic",
   "productId": "mj105m-20260328",
   "productSeries": "other",
   "productSeriesName": "Mortise Machine",
-  "seoTitle": "Mortise machine MJ105M - 800×1000mm, 25mm | Shang Rui",
-  "metaDesc": "Mortise machine MJ105M, table size 800×1000mm, groove width 25mm, supplied by a woodworking machinery manufacturer in China.",
+  "seoTitle": "mortise machine MJ105M - slot width 25mm, dovetail range 10mm-200mm | Shang Rui",
+  "metaDesc": "Mortise machine MJ105M from Shang Rui, with an 800×1000mm table size and 25mm groove width. Request a quote for your woodworking production line.",
   "keywords": [
-    "mj105m",
-    "mortise machine",
-    "chain mortiser machine",
-    "wood mortising machine",
-    "horizontal mortiser",
-    "shang rui mortise machine",
-    "mortise machine manufacturer"
+    "MJ105M mortise machine",
+    "800×1000mm mortise machine",
+    "25mm groove mortising machine",
+    "10mm-200mm dovetail mortiser",
+    "3kW square motor mortise machine",
+    "MJ105M mortise machine supplier"
   ],
-  "description": "Mortise machine MJ105M from Shang Rui Machinery. table size 800×1000mm, groove width 25mm, groove length 800mm Built for furniture, panel and solid wood processing, supplied with technical support, operator training and lifetime spare parts. Supplied by Shang Rui Machinery with CE certification on core models, technical support and lifetime spare parts availability.",
+  "description": "The MJ105M mortise machine cuts mortises and dovetail grooves in solid timber components for frame, door and cabinet work. It works on a table size of 800×1000mm with a groove width of 25mm and a groove length of 800mm, and the dovetail groove adjustment range covers 10mm-200mm.\n\nThe joint sets the choice. The groove width of 25mm and the groove length of 800mm define the slot the cutter forms, and the dovetail groove adjustment range of 10mm-200mm lets the operator match the joint to the tenon rather than to one fixed size. The table size of 800×1000mm is the working area, so check that a frame member lies on it squarely. Two drives do the cutting: the front drag motor is a 3kW square motor with saw blade clamp mounted horizontally, and the rear drag motor is a 3kW motor with high-speed belt and spindle for router bits. Motor adjustment method is up/down/front/back lead screw adjustment, so the cutting position can be set without moving the machine. The configuration includes a square base for material feeder installation, and positioning is handled by an aluminum alloy positioning guide.\n\nShang Rui Machinery manufactures the MJ105M and inspects the spindles, the lead screws and the guide before it leaves the factory. The machine is matched to the feeder on your line, commissioning covers the first groove and the position setting for the joint you run, and the operator is trained on setting the depth, on changing between the saw blade and the router bit and on safe handling of the workpiece. Spare cutter spindles, the drive belts and the guide hardware are available as spare parts for follow-up orders.",
   "faq": [
     {
-      "q": "What does the Mortise Machine MJ105M do?",
-      "a": "The Mortise Machine MJ105M is a mortise machine built for furniture, panel and solid wood processing lines in woodworking factories."
+      "q": "For an 800×1000mm panel, can the MJ105M cut a 25mm groove?",
+      "a": "Yes. The MJ105M table size is 800×1000mm, matching the stated panel dimensions for the intended setup, and its groove width is 25mm. Before ordering, compare the panel’s actual length and width with the 800×1000mm table size, then confirm that a 25mm groove is suitable for your joining process."
     },
     {
-      "q": "What are the main specifications?",
-      "a": "Key figures: table size 800×1000mm, groove width 25mm, groove length 800mm. Full specifications are listed on the product page, and we can confirm the configuration for your material and output target."
+      "q": "Does the MJ105M feeder base fit an 800×1000mm installation table?",
+      "a": "The MJ105M is configured with a square base for material feeder installation, and its table size is 800×1000mm. For site planning, measure the available installation footprint against these dimensions and confirm that the feeder can interface with the square base. The feeder itself must also be checked separately for mounting compatibility."
     },
     {
-      "q": "Do you offer OEM or custom configurations?",
-      "a": "Yes. As a manufacturer we build to the buyer's drawings, samples or production requirements, including voltage, conveyor interface and automation level."
+      "q": "Can the MJ105M form furniture joints with dovetail grooves adjusted from 10mm to 200mm?",
+      "a": "Yes. The MJ105M dovetail groove adjustment range is 10mm–200mm, covering the stated range for furniture joint work. Specify the required joint dimension during process planning, then use the up/down/front/back lead screw adjustment to set the cutting position and verify the resulting groove against your drawing."
     },
     {
-      "q": "What warranty and after-sales support do you provide?",
-      "a": "Twelve months warranty on the machine, lifetime availability of spare parts, and engineering support for installation, commissioning and operator training."
+      "q": "How should the 25mm groove width be verified when setting up the MJ105M?",
+      "a": "After setup, measure the groove across its width and confirm that it is 25mm, the specified groove width for the MJ105M. Use an appropriate calibrated measuring tool and check more than one point along the 800mm groove length. If the reading is outside the 25mm target, readjust the setup before processing the next workpiece."
+    },
+    {
+      "q": "Which MJ105M parts should an overseas buyer list when requesting spares and technical support?",
+      "a": "Provide the exact model designation MJ105M and identify the front or rear drag-motor assembly. For technical matching, list the 3kW front motor with saw blade clamp, the 3kW rear motor with high-speed belt and spindle for router bits, and the 25mm groove-width configuration. Include photographs, application details, and the required adjustment dimensions for support."
     }
   ],
   "altTexts": {
-    "/母榫机/母榫机_MJ105M_20260328_蓝白/母榫机_MJ105M_20260328_蓝白_1_up_001.webp": "Mortise Machine MJ105M blue and white, front view, full machine",
-    "/母榫机/母榫机_MJ105M_20260328_蓝白/母榫机_MJ105M_20260328_蓝白_4_up_001.webp": "Mortise Machine MJ105M blue and white, side view, full machine"
+    "/mortise-machine/mortise_MJ105M_20260328_blue-white/mortise_MJ105M_20260328_blue-white_1_up_001.webp": "Shang Rui MJ105M mortise machine with a combined square mortising and milling work table, blue control box, blade guard, motor, and power cords in white, gray, and blue.",
+    "/mortise-machine/mortise_MJ105M_20260328_blue-white/mortise_MJ105M_20260328_blue-white_4_up_001.webp": "Shang Rui MJ105M mortise machine detail showing a guide rail work table, drilling and milling motor, blue chip outlet, machine frame, and clamps in white and gray with blue accents."
   },
-  "urlSlug": "mj105m"
+  "urlSlug": "mortise-machine-mj105m-25mm-slot"
 }

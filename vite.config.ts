@@ -29,6 +29,7 @@ const STATIC_PATHS = [
   '/tools',
   '/tools/pressure-calculator',
   '/tools/ground-pressure-calculator',
+  '/tools/container-loading',
   '/gallery',
   '/certification',
   '/privacy',

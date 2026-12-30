@@ -144,7 +144,7 @@ function formatPressure(val: number): string {
   background: $c-accent;
   color: #ffffff;
   padding: $s-2xl 0 $s-xl;
-  padding-top: calc($s-2xl + 60px);
+  padding-top: calc($s-2xl + 90px);
   text-align: center;
 
   h1 { font-size: $fs-2xl; font-weight: $fw-extrabold; margin-bottom: $s-sm; color: white; }

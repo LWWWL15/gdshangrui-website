@@ -87,7 +87,7 @@ const pageTitleMap: Record<string, { cn: string; mic: string; vn: string; ru: st
     cn: '联系上锐机械获取木工机械报价 | 电话/WhatsApp +86 139-2915-1908',
     mic: 'Contact Shang Rui Machinery for Woodworking Machine Quotes | Phone/WhatsApp +86 139-2915-1908',
     vn: 'Liên hệ Shang Rui nhận báo giá máy móc gỗ | Điện thoại/WhatsApp +86 139-2915-1908',
-    ru: 'Свяжитесь с Shang Rui для расчёта деревообрабатывающего оборудования | Телефон/WhatsApp +86 139-2915-1908',
+    ru: 'Свяжитесь с Shang Rui для расчёта деревообрабатывающего оборудования | Телефон +86 139-2915-1908',
   },
   '/tools': {
     cn: '木工机械在线工具中心 | 热压机压力计算器与地面承重计算器 | 上锐机械',
@@ -119,6 +119,12 @@ const pageTitleMap: Record<string, { cn: string; mic: string; vn: string; ru: st
     mic: 'Cold Press Floor Load Calculator | Estimate Floor Bearing by Machine Weight & Platen Size | Shang Rui',
     vn: 'Máy tính tải trọng nền máy ép lạnh | Ước tính sức nền theo khối lượng máy | Shang Rui',
     ru: 'Калькулятор нагрузки на пол холодного пресса | Расчёт по массе станка и размеру плиты | Shang Rui',
+  },
+  '/tools/container-loading': {
+    cn: '装柜模拟器 | 集装箱装柜方案 3D 可视化工具 | 上锐机械',
+    mic: 'Container Loading Simulator | 3D Cargo Loading Planner for Export Machinery | Shang Rui',
+    vn: 'Mô phỏng xếp container | Công cụ lập kế hoạch xếp hàng 3D | Shang Rui',
+    ru: 'Симулятор загрузки контейнера | 3D-планировщик размещения грузов | Shang Rui',
   },
   '/privacy': {
     cn: '隐私政策 | 信息收集、使用与用户权利说明 | 上锐机械',
@@ -274,7 +280,7 @@ const pageDescMap: Record<string, { cn: string; mic: string; vn: string; ru: str
     cn: '联系上锐机械获取木工机械报价与技术支持：电话/WhatsApp +86 139-2915-1908，邮箱、厂区地址与询盘表单一站式可达。告诉我们您的板材幅面、日产量与工艺要求，我们按实际工况出配置方案和产能测算，而不是通用报价单。',
     mic: 'Contact Shang Rui Machinery for woodworking machinery quotations and technical support: phone/WhatsApp +86 139-2915-1908, email, factory address and inquiry form in one place. Tell us your panel size, daily output and process requirements, and we will provide a configuration proposal with output estimates based on your actual production conditions - not a generic quotation.',
     vn: 'Liên hệ Shang Rui Machinery để nhận báo giá và hỗ trợ kỹ thuật máy móc gỗ: điện thoại/WhatsApp +86 139-2915-1908, email, địa chỉ nhà máy và biểu mẫu tư vấn. Cho chúng tôi biết khổ ván, sản lượng ngày và yêu cầu công nghệ của bạn để nhận phương án cấu hình phù hợp với điều kiện sản xuất thực tế.',
-    ru: 'Свяжитесь с Shang Rui Machinery для расчёта деревообрабатывающего оборудования и технической поддержки: телефон/WhatsApp +86 139-2915-1908, email, адрес фабрики и форма запроса в одном месте. Опишите формат плит, дневную производительность и требования процесса — мы подготовим конфигурацию под ваши реальные условия.',
+    ru: 'Свяжитесь с Shang Rui Machinery для расчёта деревообрабатывающего оборудования и технической поддержки: телефон +86 139-2915-1908, email, адрес фабрики и форма запроса в одном месте. Опишите формат плит, дневную производительность и требования процесса — мы подготовим конфигурацию под ваши реальные условия.',
   },
   '/tools': {
     cn: '上锐机械在线工具中心：热压机压力计算器按板材幅面、层数与单位压力估算所需总压合力与电机功率；冷压机地面承重计算器按压机重量、台面尺寸与地基条件估算所需地面承载力。两个工具免费使用，计算逻辑来自真实选型与安装经验，结果供初步评估，最终配置请结合工艺条件复核。',
@@ -306,6 +312,12 @@ const pageDescMap: Record<string, { cn: string; mic: string; vn: string; ru: str
     mic: 'Cold press floor load calculator: estimate required floor bearing capacity from machine weight, platen size and ground condition to avoid cracking after installation.',
     vn: 'Máy tính tải nền máy ép lạnh: ước tính sức chịu của nền theo trọng lượng máy, kích thước bàn và điều kiện nền để tránh nứt nền sau lắp đặt.',
     ru: 'Калькулятор нагрузки на пол для холодного пресса: расчёт требуемой несущей способности пола по массе пресса, размеру плиты и состоянию основания.',
+  },
+  '/tools/container-loading': {
+    cn: '装柜模拟器：输入货物名称、尺寸、重量与件数，在 20GP/40GP/40HQ/45HQ 集装箱三维模型中拖拽摆放、自由堆叠，实时统计体积利用率与总重量是否超限，一键导出装柜清单。适用于热压机、冷压机、板式多片锯等木工机械整线出口的装柜方案规划与客户报价沟通。',
+    mic: 'Container loading simulator: enter cargo names, dimensions, weights and quantities, then drag and stack items inside 20GP/40GP/40HQ/45HQ containers in 3D. Volume utilization and weight limits are calculated in real time, and the final loading list can be exported in one click — plan full container shipments for hot presses, cold presses, multi-blade saws and complete woodworking production lines.',
+    vn: 'Mô phỏng xếp container: nhập tên, kích thước, trọng lượng và số lượng hàng, kéo thả xếp trong container 20GP/40GP/40HQ/45HQ dưới dạng 3D. Tỷ lệ lấp đầy thể tích và giới hạn tải trọng được tính thời gian thực, xuất danh sách xếp container một cú nhấp — lập kế hoạch xếp hàng xuất khẩu máy ép nóng, ép lạnh, cưa đa lưỡi và dây chuyền chế biến gỗ.',
+    ru: 'Симулятор загрузки контейнера: введите название, размеры, вес и количество грузов, затем расставьте их мышью в 3D-модели контейнеров 20GP/40GP/40HQ/45HQ. Заполнение объёма и лимит веса рассчитываются в реальном времени, итоговый список погрузки экспортируется одним нажатием — планируйте полную загрузку контейнеров горячими прессами, холодными прессами, многопильными станками и комплектными линиями для деревообработки.',
   },
   '/certification': {
     cn: '上锐机械持有 CE 认证与 ISO 9001:2015 质量管理体系认证，证书编号、发证机构与覆盖产品系列公开可查，热压机、冷压机、板式多片锯、拼板机、门框组合机与升降平台六大系列在列。出口设备按对应标准配齐安全防护、铭牌与随机文件，可索取证书扫描件用于投标、验厂与清关核验。',
@@ -515,6 +527,20 @@ function getRouteLang(): 'cn' | 'mic' | 'vn' | 'ru' {
   return 'mic'
 }
 
+// Organization.sameAs —— 按语言过滤（2026-12-29 主人规则）
+//   俄语页：WhatsApp / Facebook / Instagram / YouTube / Telegram 在俄罗斯全部封禁
+//   → sameAs 里一个都不能留（爬虫与 AI 会把俄语站关联到俄罗斯用户打不开的身份页）。
+//   目前没有俄区可用渠道（VK 无法注册），故 ru 返回空数组。
+//   其他三语不变。
+function sameAsForLang(routeLang: 'cn' | 'mic' | 'vn' | 'ru'): string[] {
+  if (routeLang === 'ru') return []
+  return [
+    'https://www.instagram.com/shangruijx?igsh=Z2YxYnRuN3ljYnBj&utm_source=qr',
+    'https://youtube.com/@shangrui-machinery?si=StEF7rJoldH0kP0K',
+    'https://wa.me/8613929151908',
+  ]
+}
+
 // ============================================
 // Title and Description computed properties
 // ============================================
@@ -660,11 +686,7 @@ const organizationSchema = computed(() => {
     email: 'caya15@qq.com',
     availableLanguage: ['Chinese', 'English', 'Vietnamese', 'Russian'],
   },
-  sameAs: [
-    'https://www.instagram.com/shangruijx?igsh=Z2YxYnRuN3ljYnBj&utm_source=qr',
-    'https://youtube.com/@shangrui-machinery?si=StEF7rJoldH0kP0K',
-    'https://wa.me/8613929151908',
-  ],
+  sameAs: sameAsForLang(getRouteLang()),
 }
 })
 
@@ -694,11 +716,7 @@ const contactPageSchema = computed(() => {
     availableLanguage: ['Chinese', 'English', 'Vietnamese', 'Russian'],
     areaServed: 'Worldwide',
   },
-  sameAs: [
-    'https://www.instagram.com/shangruijx?igsh=Z2YxYnRuN3ljYnBj&utm_source=qr',
-    'https://youtube.com/@shangrui-machinery?si=StEF7rJoldH0kP0K',
-    'https://wa.me/8613929151908',
-  ],
+  sameAs: sameAsForLang(getRouteLang()),
 }
 })
 
@@ -738,11 +756,7 @@ const aboutPageSchema = computed(() => {
       opens: '08:00',
       closes: '18:00',
     },
-    sameAs: [
-      'https://www.instagram.com/shangruijx?igsh=Z2YxYnRuN3ljYnBj&utm_source=qr',
-      'https://youtube.com/@shangrui-machinery?si=StEF7rJoldH0kP0K',
-      'https://wa.me/8613929151908',
-    ],
+    sameAs: sameAsForLang(getRouteLang()),
   },
 }
 })

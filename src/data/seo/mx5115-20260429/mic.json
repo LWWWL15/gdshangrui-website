@@ -1,44 +1,47 @@
 {
-  "market": "us",
+  "market": "mic",
   "language": "English",
-  "languageCode": "en",
+  "languageCode": "mic",
   "productId": "mx5115-20260429",
   "productSeries": "other",
   "productSeriesName": "Vertical Milling Machine",
-  "seoTitle": "Vertical milling machine MX5115 - 640×580mm, 100mm | Shang Rui",
-  "metaDesc": "Vertical milling machine MX5115, table size 640×580mm, table lifting stroke 100mm, supplied by a woodworking machinery manufacturer in China.",
+  "seoTitle": "vertical milling machine MX5115 - table 640×580mm, tilt angle 45° | Shang Rui",
+  "metaDesc": "Vertical milling machine MX5115 from Shang Rui: table size 640×580mm and table lifting stroke 100mm. Contact the manufacturer for a quotation.",
   "keywords": [
-    "mx5115",
-    "vertical milling machine",
-    "spindle moulder machine",
-    "wood spindle shaper",
-    "vertical wood router machine",
-    "shang rui vertical milling machine",
-    "vertical milling machine manufacturer"
+    "MX5115 vertical milling machine",
+    "MX5115 wood milling machine supplier",
+    "vertical milling machine 640×580mm table",
+    "vertical milling machine 18000r/min spindle",
+    "vertical milling machine 3kW woodworking",
+    "vertical milling machine 1000×600×900mm"
   ],
-  "description": "Vertical milling machine MX5115 from Shang Rui Machinery. table size 640×580mm, table lifting stroke 100mm, table tilting angle 45° Built for furniture, panel and solid wood processing, supplied with technical support, operator training and lifetime spare parts. Supplied by Shang Rui Machinery with CE certification on core models, technical support and lifetime spare parts availability.",
+  "description": "The MX5115 vertical milling machine machines profiles, slots and drill patterns in small components for furniture construction, joinery and light production work. It has a table size of 640×580mm, a max milling thickness of 50mm, a spindle speed of 18000r/min and an installed power of 3kW.\n\nWhat you work decides whether this machine fits. The max milling thickness of 50mm sets the depth of cut the machine takes in one pass, and the table size of 640×580mm is the working area, so a long component has to be repositioned rather than run in one go. The spindle speed of 18000r/min with a tool holder diameter of 12.7mm covers the cutter sizes typically used for profiling and slotting. Two adjustments make the setup practical: a table lifting stroke of 100mm raises and lowers the work under the spindle, and a table tilting angle of 45° handles bevel and angled work without moving the part to a second machine. Overall dimensions are 1000×600×900mm and the weight is approx. 170kg, so it fits a normal workshop corner and can be repositioned.\n\nShang Rui Machinery manufactures the MX5115 and inspects the spindle, the head tilt mechanism and the table feed before shipment. Commissioning covers the first cut, the depth setting and the tilt calibration for the angles you work, and the operator is trained on workholding, on the cutting direction and on changing the tool. Cutters, the spindle collet and the table feed spares are available as spare parts for follow-up orders.",
   "faq": [
     {
-      "q": "What does the Vertical Milling Machine MX5115 do?",
-      "a": "The Vertical Milling Machine MX5115 is a vertical milling machine built for furniture, panel and solid wood processing lines in woodworking factories."
+      "q": "Can MX5115 machine a 50mm-thick workpiece on its 640×580mm table without exceeding the stated capacity?",
+      "a": "Yes. The MX5115 is specified for a maximum milling thickness of 50mm, so a 50mm workpiece is at the upper limit of the stated cutting capacity. The table measures 640×580mm; check that the workpiece footprint, fixture, and tool path fit within that usable area before approving the setup."
     },
     {
-      "q": "What are the main specifications?",
-      "a": "Key figures: table size 640×580mm, table lifting stroke 100mm, table tilting angle 45°. Full specifications are listed on the product page, and we can confirm the configuration for your material and output target."
+      "q": "What installation footprint and electrical supply should I reserve for the MX5115?",
+      "a": "The MX5115 has overall dimensions of 1000×600×900mm and an installed power of 3kW. Reserve a clear installation area that accommodates the full 1000×600mm footprint, including the 900mm machine height, and arrange the electrical connection for the 3kW installed power. Allow working room around the table and spindle for setup and maintenance."
     },
     {
-      "q": "Do you offer OEM or custom configurations?",
-      "a": "Yes. As a manufacturer we build to the buyer's drawings, samples or production requirements, including voltage, conveyor interface and automation level."
+      "q": "Does the MX5115 table provide the 45° tilt needed for angled milling setups?",
+      "a": "Yes. The MX5115 table tilting angle is specified as 45°, supporting angled milling and compound setups within that stated range. Confirm the fixture and workpiece can be secured safely at the selected angle, and verify that the 100mm table lifting stroke provides sufficient height adjustment for the intended operation."
     },
     {
-      "q": "What warranty and after-sales support do you provide?",
-      "a": "Twelve months warranty on the machine, lifetime availability of spare parts, and engineering support for installation, commissioning and operator training."
+      "q": "How can I verify the MX5115’s 100mm lifting stroke and 50mm milling capacity during commissioning?",
+      "a": "During commissioning, check that the table moves through the specified 100mm lifting stroke, that the spindle and controls operate correctly, and that the 45° table tilt can be set and held. Before production, confirm the setup can accommodate workpieces up to the specified 50mm maximum milling thickness, using suitable fixturing and an appropriate 12.7mm tool holder."
+    },
+    {
+      "q": "What tool-holding and service items should I prepare for the MX5115, and how does its 170kg weight affect handling?",
+      "a": "Prepare tooling compatible with the specified 12.7mm tool holder diameter, plus cutting tools, fixtures, and routine maintenance supplies. The spindle speed is rated at 18000r/min, so select tools and operating parameters suitable for that rating. Because the MX5115 weighs approximately 170kg, arrange adequate personnel and lifting assistance for positioning, relocation, and service access."
     }
   ],
   "altTexts": {
-    "/立式铣床/立式铣床_MX5115立铣_20260429_蓝白/立式铣床_MX5115立铣_20260429_蓝白 (12)_up_001.webp": "Vertical Milling Machine MX5115 blue and white, front view, full machine",
-    "/立式铣床/立式铣床_MX5115立铣_20260429_蓝白/立式铣床_MX5115立铣_20260429_蓝白 (13)_up_001.webp": "Vertical Milling Machine MX5115 blue and white, side view, full machine",
-    "/立式铣床/立式铣床_MX5115立铣_20260429_蓝白/立式铣床_MX5115立铣_20260429_蓝白 (30)_up_001.webp": "Vertical Milling Machine MX5115 blue and white, rear view, full machine"
+    "/vertical-milling/vertical-milling_MX5115vertical-milling_20260429_blue-white/vertical-milling_MX5115vertical-milling_20260429_blue-white (12)_up_001.webp": "Shang Rui MX5115 vertical milling machine with a liftable work table, top milling head spindle, handwheel feed, motor housing, and control panel, shown in three-quarter view.",
+    "/vertical-milling/vertical-milling_MX5115vertical-milling_20260429_blue-white/vertical-milling_MX5115vertical-milling_20260429_blue-white (13)_up_001.webp": "MX5115 vertical milling machines lined up in a workshop, with lift tables, top milling heads, handwheels, ventilation fans, and motor housings in white and teal.",
+    "/vertical-milling/vertical-milling_MX5115vertical-milling_20260429_blue-white/vertical-milling_MX5115vertical-milling_20260429_blue-white (30)_up_001.webp": "Shang Rui MX5115 vertical milling machine detail showing white and teal motor housings, control box, flat work table, handwheel, switches, and cables."
   },
-  "urlSlug": "mx5115"
+  "urlSlug": "vertical-milling-machine-mx5115-45deg"
 }

@@ -269,6 +269,10 @@
     "/vn/terms": "2026-11-18",
     "/vn/tools": "2026-11-18",
     "/vn/tools/ground-pressure-calculator": "2026-11-18",
-    "/vn/tools/pressure-calculator": "2026-11-18"
+    "/vn/tools/pressure-calculator": "2026-11-18",
+    "/cn/tools/container-loading": "2026-12-30",
+    "/mic/tools/container-loading": "2026-12-30",
+    "/vn/tools/container-loading": "2026-12-30",
+    "/ru/tools/container-loading": "2026-12-30"
   }
 }

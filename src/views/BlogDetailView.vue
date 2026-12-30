@@ -89,6 +89,11 @@
               <label for="blog-inq-email">{{ t('邮箱', 'Email', tm('blogDetail.email', 'Email'), tm('blogDetail.email', 'Email')) }} *</label>
               <input id="blog-inq-email" name="from_email" autocomplete="email" v-model="inquiryForm.email" type="email" placeholder="your@email.com" required />
             </div>
+            <!-- 俄语客户只留邮箱 + 电话（2026-12-29 主人规则）；其他语言沿用旧表单 -->
+            <div class="form-group" v-if="isRu">
+              <label for="blog-inq-phone">{{ t('电话', 'Phone', tm('blogDetail.phone', 'Phone'), tm('blogDetail.phone', 'Phone')) }} *</label>
+              <input id="blog-inq-phone" name="from_phone" autocomplete="tel" v-model="inquiryForm.phone" type="tel" :placeholder="t('您的电话', 'Your phone number', tm('blogDetail.phonePlaceholder', 'Your phone number'), tm('blogDetail.phonePlaceholder', 'Your phone number'))" required />
+            </div>
             <div class="form-group">
               <label for="blog-inq-product">{{ t('感兴趣的产品', 'Product of Interest', tm('blogDetail.productInterest', 'Product of Interest'), tm('blogDetail.productInterest', 'Product of Interest')) }}</label>
               <input id="blog-inq-product" name="product" type="text" :value="productOf(caseData)" readonly />
@@ -161,7 +166,8 @@
           <div class="sidebar-card">
             <h4>{{ t('联系方式', 'Contact Us', tm('blogDetail.contactUs', 'Contact Us'), tm('blogDetail.contactUs', 'Contact Us')) }}</h4>
             <p class="sidebar-contact-text">{{ t('对此博客感兴趣？联系我们获取更多信息', 'Interested in this blog post? Contact us for more information', tm('blogDetail.interested', 'Interested in this blog post? Contact us for more information'), tm('blogDetail.interested', 'Interested in this blog post? Contact us for more information')) }}</p>
-            <div class="social-icons">
+            <!-- 俄语页：FB / IG / YouTube 在俄罗斯被封禁 → 社媒区不渲染（2026-12-29 主人规则） -->
+            <div class="social-icons" v-if="!isRu">
               <a href="https://www.facebook.com/profile.php?id=100084048816083" target="_blank" rel="noopener" class="social-icon fb" :aria-label="t('Facebook', 'Facebook', tm('blogDetail.facebook', 'Facebook'), tm('blogDetail.facebook', 'Facebook'))">
                 <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
                   <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.883v2.27h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
@@ -219,6 +225,9 @@ import { SITE_URL } from '@/data/schema'
 const { t, tm, lang } = useTranslations()
 const route = useRoute()
 const caseSlug = computed(() => route.params.slug as string)
+
+// 俄语页：FB / IG / YouTube 在俄罗斯被封禁（2026-12-29 主人规则）
+const isRu = computed(() => lang.value === 'ru')
 
 // Route-level language（避免 SSR 时 composable 时序问题）
 function getRouteLang(): 'cn' | 'mic' | 'vn' | 'ru' {
@@ -357,7 +366,7 @@ const recommendedCases = computed(() => {
 const sending = ref(false)
 const copySuccess = ref(false)
 const inquiryStatus = ref<{ type: string; msg: string } | null>(null)
-const inquiryForm = reactive({ name: '', email: '', message: '' })
+const inquiryForm = reactive({ name: '', email: '', phone: '', message: '' })
 
 async function copyShareLink() {
   try {
@@ -371,6 +380,8 @@ async function copyShareLink() {
 
 async function handleInquiry() {
   if (!inquiryForm.name || !inquiryForm.email || !inquiryForm.message) return
+  // 俄语页电话是必填（主人 2026-12-29 规则：ru 客户留邮箱 + 电话）
+  if (isRu.value && !inquiryForm.phone) return
   sending.value = true
   inquiryStatus.value = null
   try {
@@ -382,6 +393,9 @@ async function handleInquiry() {
     const articleTitle = caseData.value ? titleOf(caseData.value) : ''
     const productLabel = caseData.value ? productOf(caseData.value) : ''
     const pageUrl = `${SITE_URL}/${lang.value}/blog/${caseSlug.value}`
+    // 俄语客户的电话要进到邮件正文（EmailJS 模板未加 from_phone 变量时，
+    // 多传的参数会被丢弃 —— 所以直接拼进 message）
+    const phoneLine = inquiryForm.phone ? `Phone: ${inquiryForm.phone}` : ''
     await emailjs.send('service_e5zylo8', 'template_bss3iza', {
       from_name: inquiryForm.name,
       from_email: inquiryForm.email,
@@ -390,6 +404,7 @@ async function handleInquiry() {
         articleTitle ? `Article: ${articleTitle}` : '',
         `URL: ${pageUrl}`,
         productLabel ? `Product: ${productLabel}` : '',
+        phoneLine,
         '',
         inquiryForm.message,
       ].filter(Boolean).join('\n'),
@@ -398,7 +413,7 @@ async function handleInquiry() {
       type: 'success',
       msg: t('✅ 询盘已发送！我们将在24小时内回复。', '✅ Inquiry sent! We will reply within 24 hours.', tm('blogDetail.inquirySent', '✅ Inquiry sent! We will reply within 24 hours.'), tm('blogDetail.inquirySent', '✅ Inquiry sent! We will reply within 24 hours.'))
     }
-    inquiryForm.name = ''; inquiryForm.email = ''; inquiryForm.message = ''
+    inquiryForm.name = ''; inquiryForm.email = ''; inquiryForm.phone = ''; inquiryForm.message = ''
   } catch {
     // 失败也要说清楚，并把可直接发邮件的地址给出去（文案与联系页完全一致，站内既有）
     inquiryStatus.value = {

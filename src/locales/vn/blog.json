@@ -60,6 +60,8 @@
     "name": "Tên",
     "namePlaceholder": "Tên của bạn",
     "email": "Email",
+    "phone": "Điện thoại",
+    "phonePlaceholder": "Số điện thoại của bạn",
     "productInterest": "Sản phẩm quan tâm",
     "message": "Tin nhắn",
     "messagePlaceholder": "Vui lòng mô tả yêu cầu của bạn...",

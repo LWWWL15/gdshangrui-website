@@ -33,7 +33,8 @@
             </div>
             <div class="row">
               <dt>{{ t('联系方式', 'Contact', 'Liên hệ', 'Контакты') }}</dt>
-              <dd><a href="tel:+8613929151908">+86 139-2915-1908</a> {{ t('（电话 / WhatsApp）', '(Phone / WhatsApp)', '(Điện thoại / WhatsApp)', '(Телефон / WhatsApp)') }}</dd>
+              <!-- 俄语页：WhatsApp 在俄罗斯被封禁 → 后缀只写电话（2026-12-29 主人规则） -->
+              <dd><a href="tel:+8613929151908">+86 139-2915-1908</a> {{ isRu ? t('（电话）', '(Phone)', '(Điện thoại)', '(Телефон)') : t('（电话 / WhatsApp）', '(Phone / WhatsApp)', '(Điện thoại / WhatsApp)', '(Телефон / WhatsApp)') }}</dd>
             </div>
           </dl>
         </div>
@@ -131,6 +132,8 @@ import { computed } from 'vue'
 import { useLang } from '@/composables/useLang'
 import { certificates } from '@/data/certifications'
 const { t, lang } = useLang()
+// 俄语页：WhatsApp 在俄罗斯被封禁（2026-12-29 主人规则）
+const isRu = computed(() => lang.value === 'ru')
 
 // 证书图片：中文站给中文正本，其余语言给英文正本（同一张证书、同一编号，
 // 只是证书自带的两种语言版本）。路径单一数据源在 data/certifications.ts。

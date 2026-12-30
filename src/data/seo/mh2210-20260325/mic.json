@@ -1,42 +1,46 @@
 {
-  "market": "us",
+  "market": "mic",
   "language": "English",
-  "languageCode": "en",
+  "languageCode": "mic",
   "productId": "mh2210-20260325",
   "productSeries": "door-frame-machine",
   "productSeriesName": "Door Frame Assembly Machine",
-  "seoTitle": "Door frame assembly machine MH2210 - 1220×2440mm, 2.2kW | Shang Rui",
-  "metaDesc": "Door frame assembly machine MH2210, max. combination size 1220×2440mm, for door and window frame assembly. Factory direct from China.",
+  "seoTitle": "door frame assembly machine MH2210 - assembly size 1220×2440mm | Shang Rui",
+  "metaDesc": "Shang Rui door frame assembly machine MH2210 handles frames up to 1220×2440mm in one cycle. Contact the factory direct supplier for a quote.",
   "keywords": [
-    "mh2210",
-    "door frame assembly machine",
-    "wood door frame press machine",
-    "door frame making machine",
-    "frame assembly press",
-    "shang rui door frame assembly machine",
-    "door frame assembly machine manufacturer"
+    "MH2210 door frame combination machine",
+    "1220×2440mm door frame assembly machine",
+    "2.2kW hydraulic door frame combination machine",
+    "2000kg door frame making machine supplier",
+    "4 pcs front pressing cylinders door frame machine",
+    "door frame combination machine manufacturer export"
   ],
-  "description": "Door frame assembly machine MH2210 from Shang Rui Machinery. max. combination size 1220×2440mm, hydraulic motor power 2.2kW, weight Approx. 2000kg Assembles and glues door frames and window frames in one clamping cycle, for door and window factories. Supplied by Shang Rui Machinery with CE certification on core models, technical support and lifetime spare parts availability.",
+  "description": "The MH2210 door frame assembly machine clamps and presses timber frame components together as one assembled unit, so a door or window shop can build a frame in a single station instead of assembling it by hand across several benches. It works on a max. combination size of 1220×2440mm and is a double-sided machine with 4 Pcs front pressing cylinders and 3 Pcs side pressing cylinders.\n\nMatching it to your production means checking the workpiece envelope first. The max. combination size of 1220×2440mm defines the largest frame the machine can take, and the material pressing frame is included, so the clamps come as part of the machine rather than as an accessory to add later. The number and placement of the cylinders decides how the frame is held: 4 Pcs front pressing cylinders work against 3 Pcs side pressing cylinders, so the frame is restrained on both faces and both edges while the joint is closed. The hydraulic motor power is 2.2kW and the approximate weight is 2000kg, so the floor area and the feed direction in front of the station should be planned before the unit is delivered.\n\nShang Rui Machinery builds the MH2210 and checks the cylinders, the pressing frame and the hydraulic line before shipment. The machine is matched to the interfaces on your line, commissioning covers the first frame and the clamping sequence for the sizes you run, and the operator is trained on loading, on releasing a finished frame and on safe handling between the clamps. Cylinder seals, the pressing frame hardware and the hydraulic fittings are kept in stock as spare parts.",
   "faq": [
     {
-      "q": "What frame size can the Door Frame Assembly Machine MH2210 assemble?",
-      "a": "Maximum combination size is 1220×2440mm, covering standard door and window frame formats."
+      "q": "Can MH2210 assemble frame parts with a maximum combination size of 1220×2440mm?",
+      "a": "Yes. MH2210 is designed for frame parts up to 1220×2440mm, making it suitable for larger frame combinations than a smaller-capacity machine. Check your incoming parts against the 1220mm and 2440mm dimensions before ordering or scheduling production. Confirm that the finished frame can be positioned and transferred safely within that stated combination size."
     },
     {
-      "q": "Is it single-sided or double-sided?",
-      "a": "This model is double-sided, with 4 Pcs front pressing cylinders and 3 Pcs side pressing cylinders, so a frame is glued and pressed in one cycle."
+      "q": "What site conditions should I prepare for MH2210 with a 2.2kW hydraulic motor and an approximate weight of 2000kg?",
+      "a": "Plan the installation area around MH2210’s approximate 2000kg weight and its 2.2kW hydraulic motor power. Confirm that the floor or base can carry the machine, the layout allows safe access around the 1220×2440mm working envelope, and the electrical supply matches the 2.2kW motor requirement. Allow adequate space for material handling, maintenance access, and stable placement before delivery."
     },
     {
-      "q": "Do I need a separate gluing machine?",
-      "a": "A material pressing frame is included, so the glue application and pressing stage can be handled as one operation on this machine."
+      "q": "How does MH2210 support frame squareness with 4 front and 3 side pressing cylinders?",
+      "a": "MH2210 uses 4 front pressing cylinders and 3 side pressing cylinders to distribute clamping force around the frame during pressing. This configuration supports consistent alignment and squareness when assembling double-sided frame parts. During setup, check that the cylinders are evenly engaged and that each frame is positioned squarely before the pressing cycle is accepted."
     },
     {
-      "q": "Is CE certification available?",
-      "a": "CE certification is available for this machine from Shang Rui Machinery, together with installation and training support."
+      "q": "How should I commission MH2210 and verify its 1220×2440mm combination capability after installation?",
+      "a": "After installation, verify that MH2210 operates within its 1220×2440mm maximum combination size, then check the hydraulic motor, cylinder movement, and front and side pressing positions using representative frame parts. Confirm that the material pressing frame is included and properly installed. Run a supervised test, inspect alignment and pressing consistency, and resolve any uneven cylinder engagement before normal production."
+    },
+    {
+      "q": "Which consumable and service information should I confirm for MH2210’s 2000kg machine weight and 2.2kW hydraulic motor?",
+      "a": "Confirm the spare-parts and service scope for MH2210 before accepting delivery, including the parts recommended for its 2.2kW hydraulic motor and the maintenance procedures for the 2000kg machine. Ask the supplier to identify consumables, inspection items, and support contacts for the 4 front and 3 side pressing cylinders. Keep the model and the confirmed 1220×2440mm working specification in your service records."
     }
   ],
   "altTexts": {
-    "/门框组合机/门框组合机_MH2210_20260325_蓝白/门框组合机_MH2210_20260325_蓝白_up_001.webp": "Door Frame Assembly Machine MH2210 blue and white, front view, full machine"
+    "/door-frame-machine/door-frame_MH2210_20260325_blue-white/door-frame_MH2210_20260325_blue-white_up_001.webp": "Shang Rui MH2210 door frame assembly machine with a metal plate, pneumatic cylinders, hoses, blue support frame, and control components.",
+    "/parts-bg.webp": "MH2210 Door Frame Assembly Machine shown in a warehouse interior with steel shelving, wooden pallets, wrapped cartons, shipping labels, and fluorescent lights."
   },
-  "urlSlug": "mh2210"
+  "urlSlug": "door-frame-assembly-machine-mh2210-1220x2440mm"
 }

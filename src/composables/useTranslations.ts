@@ -7,6 +7,7 @@ export interface TranslationResult {
   cn: string
   mic: string
   vn?: string
+  ru?: string
 }
 
 export type Fallback = string | TranslationResult | undefined
@@ -83,6 +84,7 @@ export function useTranslations() {
     if (resolved && typeof resolved === 'object') {
       if (current === 'cn') return resolved.cn ?? pickFallback(fallback, current)
       if (current === 'vn') return resolved.vn ?? resolved.mic ?? pickFallback(fallback, current)
+      if (current === 'ru') return resolved.ru ?? resolved.mic ?? pickFallback(fallback, current)
       return resolved.mic ?? pickFallback(fallback, current)
     }
 
@@ -98,5 +100,6 @@ function pickFallback(fallback: Fallback, current: Lang): string {
   if (typeof fallback === 'string') return fallback
   if (current === 'cn') return fallback.cn || ''
   if (current === 'vn') return fallback.vn || fallback.mic || ''
+  if (current === 'ru') return (fallback as any).ru || fallback.mic || ''
   return fallback.mic || ''
 }

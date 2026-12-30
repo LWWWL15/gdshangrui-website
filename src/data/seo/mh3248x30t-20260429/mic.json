@@ -5,11 +5,42 @@
   "productId": "mh3248x30t-20260429",
   "productSeries": "cold-press",
   "productSeriesName": "Cold Press",
-  "seoTitle": "Cold Press MH3248x30T - Dual-Station 400×160mm Tables, 650mm Stroke | Shang Rui",
-  "metaDesc": "Cold press MH3248x30T with dual work stations of 400×160mm tables, max pressure 30T, 650mm stroke, 2 hydraulic cylinders and 4kW motor power. Ideal for cold pressing small-format panels such as plywood, veneer, core stock, melamine-faced board and honeycomb panels - the two stations allow alternating loading and unloading. Slow, even pressing keeps internal stress low and prevents cracking or warping. Customizable pressure and table size, factory direct from Shang Rui.",
-  "keywords": [],
-  "description": "",
-  "faq": [],
-  "altTexts": {},
-  "urlSlug": "cold-press"
+  "seoTitle": "dual-station cold press MH3248x30T - table 400×160mm×2, pressure 30T | Shang Rui",
+  "metaDesc": "MH3248x30T cold press for plywood, veneer, core and honeycomb panels, with 30T pressure, dual hydraulic cylinders and 650mm stroke.",
+  "keywords": [
+    "MH3248x30T cold press machine",
+    "400×160mm×2 plywood cold press",
+    "30T cold press machine manufacturer",
+    "2 PCS hydraulic cylinder cold press",
+    "650mm stroke cold press machine",
+    "4kW cold press machine supplier"
+  ],
+  "description": "This dual-station MH3248x30T cold press is built around two 400×160mm working tables driven by 2 PCS cylinders at a max pressure of 30T, and the stroke height of 650mm leaves the operator room to load and unload a stack. The narrow table format suits edging material, laminated trim and small panel batches rather than full sheets.\n\nStation layout is what distinguishes it. The table size of 400×160mm×2 gives two narrow tables of 400mm by 160mm, so the operator can work one half while the other side is free for the next piece. The max pressure of 30T is the ceiling the 2 PCS cylinders deliver, and the hydraulic motor power of 4kW drives them. The stroke height of 650mm sets the platen travel between open and closed, which is what lets a stack be loaded, glued and pressed without the workpiece being picked up.\n\nShang Rui Machinery manufactures the MH3248x30T and inspects the cylinders, the platen and the hydraulic circuit before it leaves the factory. CE certification is on the table for this model; the conformity file accompanies the machine. Commissioning covers the first press cycle on each table and the glue setting for the material you run, and the operator is trained on loading, on the emergency stop and on releasing a pressed panel. Replacement seals and the hydraulic spares for this twin-table build are held for follow-up orders.",
+  "faq": [
+    {
+      "q": "For MH3248x30T, will a 400×160mm×2 workpiece match the 400×160mm table, and what selection details should be checked?",
+      "a": "Yes, the MH3248x30T table is 400×160mm, so it matches a 400×160mm workpiece; confirm the material thickness is 2mm and ensure the complete 400×160mm×2 part can be positioned safely on the table. Also verify the required press force does not exceed 30T and that the application needs the specified 2-cylinder arrangement. Check the drawing and workpiece geometry before approving the order."
+    },
+    {
+      "q": "What installation conditions should be prepared for the 650mm stroke and 4kW hydraulic motor of MH3248x30T?",
+      "a": "Allow adequate vertical clearance above the 400×160mm table for the full 650mm stroke, including space for workpieces, fixtures, and safe access. Check that the installation point can accommodate the 2-cylinder press arrangement and provide a suitable electrical supply for the 4kW hydraulic motor. Confirm stable, level floor support and unobstructed operator access before arranging delivery."
+    },
+    {
+      "q": "How can pressing quality be controlled when using MH3248x30T for 400×160mm×2 parts?",
+      "a": "Use the 400×160mm table as the positioning reference for each 400×160mm×2 workpiece, checking flat support, alignment, and fixture security before pressing. Set pressure according to the material and process requirements, but keep it within the 30T maximum; the unit uses 2 cylinders. Establish a suitable dwell time and inspect repeatability across several parts, adjusting the setup as needed within the machine’s stated limits."
+    },
+    {
+      "q": "How should the MH3248x30T be adjusted and checked after delivery for its 30T press, 650mm stroke, and 4kW motor?",
+      "a": "Inspect the machine, hydraulic connections, guards, and controls for damage in transit. Confirm the 400×160mm table is clean and level, the 2-cylinder arrangement is secure, and the hydraulic system is correctly filled and bled according to the manual. With the 4kW motor running, test the controls and observe the full 650mm stroke, then verify no leaks, unusual noise, or unstable movement before production use."
+    },
+    {
+      "q": "What maintenance information should buyers keep for the 2-cylinder MH3248x30T with a 4kW hydraulic motor and 30T maximum pressure?",
+      "a": "Prepare a maintenance record covering the 2-cylinder system, the 4kW hydraulic motor, and operation within the 30T maximum. Ask the supplier for the approved hydraulic oil, inspection intervals, filter-service guidance, cylinder-seal checks, and troubleshooting contacts. Keep the 400×160mm table clean and monitor the 650mm stroke for changes in smoothness; refer unexpected pressure, leakage, noise, or alignment issues to qualified service personnel."
+    }
+  ],
+  "altTexts": {
+    "/cold-press/cold-press_MH3248x30T_20260429_yellow-green-white/cold-press_MH3248x30T_20260429_yellow-green-white_1_up_001.webp": "Shang Rui MH3248x30T four-column cold press machine in a factory workshop, front view, showing the red Shang Rui nameplate, white portal frame, twin hydraulic cylinders, dual pressure gauge control panel, yellow press beam, green worktable, and an iron pipe workpiece.",
+    "/cold-press/cold-press_MH3248x30T_20260429_yellow-green-white/cold-press_MH3248x30T_20260429_yellow-green-white_2_up_001.webp": "MH3248x30T cold press with a twin station layout, white body with double yellow press beams and twin hydraulic cylinders, showing the green edged worktable, terracotta support blocks, and connected hydraulic hoses."
+  },
+  "urlSlug": "dual-station-cold-press-machine-mh3248x30t-400x160mm"
 }

@@ -39,6 +39,18 @@ export const toolItems: ToolItem[] = [
     descRu: 'Расчёт удельного давления на основание по габаритам и массе изделия',
   },
   {
+    path: '/tools/container-loading',
+    icon: '📦',
+    cn: '装柜模拟器',
+    mic: 'Container Loading Simulator',
+    vn: 'Mô phỏng xếp container',
+    ru: 'Симулятор загрузки контейнера',
+    descCn: '3D 拖拽摆货，自动算体积利用率与限重，导出装柜清单',
+    descMic: 'Drag & stack cargo in 3D, check volume utilization and weight limits',
+    descVn: 'Kéo thả xếp hàng 3D, kiểm tra tỷ lệ lấp đầy và tải trọng',
+    descRu: '3D-расстановка грузов: заполнение объёма и лимит веса',
+  },
+  {
     path: '/tools/pressure-calculator',
     icon: '🔧',
     cn: '压力换算表',

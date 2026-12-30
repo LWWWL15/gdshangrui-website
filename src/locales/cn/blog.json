@@ -60,6 +60,8 @@
     "name": "姓名",
     "namePlaceholder": "您的姓名",
     "email": "邮箱",
+    "phone": "电话",
+    "phonePlaceholder": "您的电话",
     "productInterest": "感兴趣的产品",
     "message": "留言",
     "messagePlaceholder": "请描述您的需求...",

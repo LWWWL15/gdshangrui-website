@@ -60,6 +60,8 @@
     "name": "Имя",
     "namePlaceholder": "Ваше имя",
     "email": "Электронная почта",
+    "phone": "Телефон",
+    "phonePlaceholder": "Ваш номер телефона",
     "productInterest": "Интересующая продукция",
     "message": "Сообщение",
     "messagePlaceholder": "Опишите ваши требования...",
