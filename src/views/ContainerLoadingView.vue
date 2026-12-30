@@ -62,23 +62,25 @@
         <!-- 右侧：表单 + 已装列表 -->
         <div class="cl-panel">
           <h3 class="cl-panel-title">{{ t('添加货物', 'Add Cargo', 'Thêm hàng hoá', 'Добавить груз') }}</h3>
-          <div class="form-row form-row-name">
-            <input v-model="form.name" class="f-name" :placeholder="t('货物名称', 'Cargo name', 'Tên hàng', 'Название груза')">
-          </div>
-          <div class="form-row form-row-dims">
-            <input v-model.number="form.L" class="dim-input" type="number" min="1" :placeholder="t('长', 'L', 'Dài', 'Дл')">
-            <span class="dim-sep">×</span>
-            <input v-model.number="form.W" class="dim-input" type="number" min="1" :placeholder="t('宽', 'W', 'Rộng', 'Шир')">
-            <span class="dim-sep">×</span>
-            <input v-model.number="form.H" class="dim-input" type="number" min="1" :placeholder="t('高', 'H', 'Cao', 'Выс')">
-          </div>
-          <div class="form-row form-row-qty">
-            <input v-model.number="form.qty" class="dim-input f-qty" type="number" min="1">
-            <span class="dim-sep">pcs</span>
-            <span class="dim-sep">×</span>
-            <input v-model.number="form.kg" class="f-kg" type="number" min="0" step="0.1" :placeholder="t('重量', 'Weight', 'KL', 'Масса')">
-            <span class="dim-sep">kg</span>
-            <div style="flex:1"></div>
+          <div class="form-area">
+            <div class="form-row form-row-name">
+              <input v-model="form.name" class="f-name" :placeholder="t('货物名称', 'Cargo name', 'Tên hàng', 'Название груза')">
+            </div>
+            <div class="form-row form-row-dims">
+              <input v-model.number="form.L" class="dim-input" type="number" min="1" :placeholder="t('长', 'L', 'Dài', 'Дл')">
+              <span class="dim-sep">×</span>
+              <input v-model.number="form.W" class="dim-input" type="number" min="1" :placeholder="t('宽', 'W', 'Rộng', 'Шир')">
+              <span class="dim-sep">×</span>
+              <input v-model.number="form.H" class="dim-input" type="number" min="1" :placeholder="t('高', 'H', 'Cao', 'Выс')">
+            </div>
+            <div class="form-row form-row-qty">
+              <input v-model.number="form.qty" class="dim-input f-qty" type="number" min="1">
+              <span class="dim-sep">pcs</span>
+              <span class="dim-sep">×</span>
+              <input v-model.number="form.kg" class="f-kg" type="number" min="0" step="0.1" :placeholder="t('重量', 'Weight', 'KL', 'Масса')">
+              <span class="dim-sep">kg</span>
+              <div style="flex:1"></div>
+            </div>
           </div>
           <button class="cl-btn-add" @click="onAddClick">{{ t('生成待摆放', 'Add to Staging', 'Thêm vào chờ xếp', 'В очередь погрузки') }}</button>
 
@@ -583,6 +585,7 @@ function startGhostDrag(item: StageItem, e: PointerEvent) {
   mesh.visible = false
   scene.add(mesh)
   ghostState = { item, mesh, valid: false, cur: null, pointerId: e.pointerId, moved: false }
+  ghostPointerType = e.pointerType
   ghostId.value = item.id
   ghostStartX = e.clientX
   ghostStartY = e.clientY
@@ -637,6 +640,7 @@ let ghostTouchMoveH: ((ev: TouchEvent) => void) | null = null
 let ghostTouchEndH: ((ev: TouchEvent) => void) | null = null
 let ghostCancelH: (() => void) | null = null
 let ghostStartX = 0, ghostStartY = 0
+let ghostPointerType = 'mouse'
 function detachGhostListeners() {
   if (ghostMoveH) window.removeEventListener('pointermove', ghostMoveH)
   if (ghostUpH) window.removeEventListener('pointerup', ghostUpH)
@@ -686,8 +690,8 @@ function ghostDrop() {
     selectCargo(cg.id)
   } else if (g.moved && !g.valid) {
     showToast(t('此处放不下，货物会重叠或超高', 'Cannot place here: overlap or over height', 'Không đặt được: chồng lấn hoặc vượt cao', 'Не поставить: пересечение или превышение высоты'))
-  } else if (!g.moved) {
-    // 轻点待摆放卡片：武装模式，下一步点画布放置
+  } else if (!g.moved && ghostPointerType === 'touch') {
+    // 轻点待摆放卡片（仅触屏）：武装模式，下一步点画布放置；桌面点卡片保持无反应
     armedId.value = armedId.value === it.id ? null : it.id
     if (armedId.value != null) showToast(t('已选中，点击画布放置', 'Selected — tap the 3D view to place', 'Đã chọn — chạm vào vùng 3D để đặt', 'Выбрано — нажмите на 3D-вид для размещения'))
   }
@@ -1229,7 +1233,9 @@ onBeforeUnmount(() => {
   display: flex; flex-direction: column; overflow: hidden;
   h3 { font-size: 16px; font-weight: 700; text-align: center; color: #1a2744; padding: 12px 14px 8px; letter-spacing: 2px; }
 }
-.form-row { display: flex; align-items: center; gap: 5px; padding: 0 14px; margin-bottom: 8px; flex-wrap: nowrap; }
+/* 桌面：三个 form-row 透传（display:contents）成一行，视觉等同旧版单行表单 */
+.form-area { display: flex; align-items: center; gap: 5px; padding: 0 14px; margin-bottom: 8px; }
+.form-row { display: contents; }
 .f-name { flex: 1; min-width: 90px; }
 .dim-input { width: 52px; text-align: center; flex-shrink: 0; }
 .f-qty { width: 44px !important; }
@@ -1373,7 +1379,8 @@ input[type='number']::-webkit-inner-spin-button { -webkit-appearance: none; marg
     width: 100%; box-sizing: border-box; border-left: none; order: 4;
   }
   .cl-panel h3 { font-size: 15px; }
-  .form-row { flex-wrap: wrap; }
+  .form-area { display: block; padding: 0; margin: 0; }
+  .form-row { display: flex; flex-wrap: wrap; padding: 0 12px; margin-bottom: 8px; }
   .form-row-name .f-name { min-width: 0; width: 100%; }
   .f-name { flex: 1 1 100%; }
   .form-row-dims { justify-content: flex-start; }
