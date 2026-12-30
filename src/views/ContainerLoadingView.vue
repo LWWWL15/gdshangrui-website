@@ -18,7 +18,7 @@
             class="btn-container" :class="{ active: curType === c.type }"
             @click="requestSwitch(c.type)"
           >{{ c.label }}</button>
-          <div style="flex:1"></div>
+          <div class="cl-spacer"></div>
           <button class="cl-btn-reset" @click="clearAll(t('已清空货柜', 'Container cleared', 'Đã xoá container', 'Контейнер очищен'))">{{ t('清空货柜', 'Clear Container', 'Xoá container', 'Очистить контейнер') }}</button>
         </div>
 
@@ -38,14 +38,19 @@
           <h3>{{ t('待摆放', 'Staging', 'Chờ xếp', 'К погрузке') }} <b>{{ stageItems.length }}</b></h3>
           <div class="cl-stageList">
             <div v-if="stageItems.length === 0" class="cl-stageEmpty">
-              <template v-for="(line, i) in stageEmptyLines" :key="i">{{ line }}<br v-if="i < stageEmptyLines.length - 1"></template>
+              <span v-for="(line, i) in stageEmptyLinesDesktop" :key="'d' + i" class="hint-desktop">{{ line }}</span>
+              <span v-for="(line, i) in stageEmptyLinesMobile" :key="'m' + i" class="hint-mobile">{{ line }}</span>
             </div>
             <div
               v-for="it in stageItems" :key="it.id"
               class="stage-chip"
+              :class="{ armed: armedId === it.id }"
               :style="{ opacity: ghostId === it.id ? 0.45 : 1 }"
               @pointerdown="onStageChipPointerDown(it, $event)"
               @contextmenu.prevent="removeStageItem(it.id)"
+              @touchstart.passive="onStageTouchStart(it)"
+              @touchend="onStageTouchEnd(it)"
+              @touchmove.passive="onStageTouchMove"
             >
               <div class="sc-name" :title="it.name">{{ it.name }}</div>
               <span class="sc-cube" v-html="miniCubeSVG(it.L, it.W, it.H, it.hex)"></span>
@@ -56,20 +61,24 @@
 
         <!-- 右侧：表单 + 已装列表 -->
         <div class="cl-panel">
-          <h3>{{ t('添加货物', 'Add Cargo', 'Thêm hàng hoá', 'Добавить груз') }}</h3>
-          <div class="form-row">
+          <h3 class="cl-panel-title">{{ t('添加货物', 'Add Cargo', 'Thêm hàng hoá', 'Добавить груз') }}</h3>
+          <div class="form-row form-row-name">
             <input v-model="form.name" class="f-name" :placeholder="t('货物名称', 'Cargo name', 'Tên hàng', 'Название груза')">
+          </div>
+          <div class="form-row form-row-dims">
             <input v-model.number="form.L" class="dim-input" type="number" min="1" :placeholder="t('长', 'L', 'Dài', 'Дл')">
             <span class="dim-sep">×</span>
             <input v-model.number="form.W" class="dim-input" type="number" min="1" :placeholder="t('宽', 'W', 'Rộng', 'Шир')">
             <span class="dim-sep">×</span>
             <input v-model.number="form.H" class="dim-input" type="number" min="1" :placeholder="t('高', 'H', 'Cao', 'Выс')">
-            <span class="dim-sep">×</span>
+          </div>
+          <div class="form-row form-row-qty">
             <input v-model.number="form.qty" class="dim-input f-qty" type="number" min="1">
             <span class="dim-sep">pcs</span>
             <span class="dim-sep">×</span>
             <input v-model.number="form.kg" class="f-kg" type="number" min="0" step="0.1" :placeholder="t('重量', 'Weight', 'KL', 'Масса')">
             <span class="dim-sep">kg</span>
+            <div style="flex:1"></div>
           </div>
           <button class="cl-btn-add" @click="onAddClick">{{ t('生成待摆放', 'Add to Staging', 'Thêm vào chờ xếp', 'В очередь погрузки') }}</button>
 
@@ -208,6 +217,7 @@ const ready = ref(false)
 const hoverId = ref<number | null>(null)
 const selId = ref<number | null>(null)
 const ghostId = ref<number | null>(null)
+const armedId = ref<number | null>(null)
 const tip = reactive({ show: false, x: 0, y: 0, name: '', dims: '' })
 const modal = reactive({ show: false, count: 0, label: '', target: null as CType | null })
 const toastShow = ref(false)
@@ -220,9 +230,13 @@ function showToast(msg: string) {
   toastTimer = setTimeout(() => { toastShow.value = false }, 1800)
 }
 
-const stageEmptyLines = computed(() => [
+const stageEmptyLinesDesktop = computed(() => [
   t('在右侧填写货物，点「生成待摆放」', 'Fill the form on the right, click "Add to Staging"', 'Điền form bên phải, bấm "Thêm vào chờ xếp"', 'Заполните форму справа, нажмите «В очередь»'),
   t('生成后拖进柜内摆放', 'Then drag items into the container', 'Sau đó kéo vào trong container', 'Затем перетащите в контейнер'),
+])
+const stageEmptyLinesMobile = computed(() => [
+  t('在下方填写货物，点「生成待摆放」', 'Fill the form below, tap "Add to Staging"', 'Điền form bên dưới, bấm "Thêm vào chờ xếp"', 'Заполните форму ниже, нажмите «В очередь»'),
+  t('轻点货物卡片，再点画布放置；长按卡片可删除', 'Tap a cargo card, then tap the 3D view to place; long-press a card to delete', 'Chạm thẻ hàng, rồi chạm vùng 3D để đặt; giữ thẻ để xoá', 'Коснитесь карточки, затем 3D-вида для размещения; долгое нажатие — удалить'),
 ])
 
 const statChips = computed(() => {
@@ -514,6 +528,7 @@ function duplicateToStage(cg: Cargo) {
 
 function removeStageItem(id: number) {
   stageItems.value = stageItems.value.filter(s => s.id !== id)
+  if (armedId.value === id) armedId.value = null
 }
 
 function removeCargo(id: number) {
@@ -569,9 +584,19 @@ function startGhostDrag(item: StageItem, e: PointerEvent) {
   scene.add(mesh)
   ghostState = { item, mesh, valid: false, cur: null, pointerId: e.pointerId, moved: false }
   ghostId.value = item.id
+  ghostStartX = e.clientX
+  ghostStartY = e.clientY
 
   ghostMoveH = (ev: PointerEvent) => {
     if (ev.pointerId !== e.pointerId) return
+    // 触屏：首次移动若为横向意图 → 中止拖拽，让浏览器横向滚动待摆放条
+    if (e.pointerType === 'touch' && ghostState && !ghostState.moved) {
+      const dx = ev.clientX - ghostStartX, dy = ev.clientY - ghostStartY
+      if (Math.abs(dx) > Math.abs(dy) * 1.5 && Math.abs(dx) > 12) {
+        abortGhost()
+        return
+      }
+    }
     ghostMove(ev)
   }
   ghostUpH = (ev: PointerEvent) => {
@@ -581,11 +606,44 @@ function startGhostDrag(item: StageItem, e: PointerEvent) {
   }
   window.addEventListener('pointermove', ghostMoveH)
   window.addEventListener('pointerup', ghostUpH)
+  // 触屏拖拽：横向意图让浏览器滚动待摆放条；竖向/斜向意图接管为拖箱入柜
+  ghostTouchMoveH = (ev: TouchEvent) => {
+    if (ev.touches.length !== 1 || !ghostState) return
+    const t0 = ev.touches[0]
+    const dx = t0.clientX - ghostStartX, dy = t0.clientY - ghostStartY
+    if (!ghostState.moved) {
+      if (Math.abs(dx) + Math.abs(dy) < 8) return  // 微动，先不表态
+      if (Math.abs(dx) > Math.abs(dy) * 1.5 && Math.abs(dx) > 12) {
+        abortGhost()  // 横向滑动 → 交还原生滚动
+        return
+      }
+    }
+    ghostMove(t0 as unknown as PointerEvent)
+    ev.preventDefault()
+  }
+  ghostTouchEndH = () => {
+    if (!ghostState) { return }
+    detachGhostListeners()
+    ghostDrop()
+  }
+  ghostCancelH = () => {
+    abortGhost()
+  }
+  window.addEventListener('touchmove', ghostTouchMoveH, { passive: false })
+  window.addEventListener('touchend', ghostTouchEndH)
+  window.addEventListener('pointercancel', ghostCancelH)
 }
+let ghostTouchMoveH: ((ev: TouchEvent) => void) | null = null
+let ghostTouchEndH: ((ev: TouchEvent) => void) | null = null
+let ghostCancelH: (() => void) | null = null
+let ghostStartX = 0, ghostStartY = 0
 function detachGhostListeners() {
   if (ghostMoveH) window.removeEventListener('pointermove', ghostMoveH)
   if (ghostUpH) window.removeEventListener('pointerup', ghostUpH)
-  ghostMoveH = null; ghostUpH = null
+  if (ghostTouchMoveH) window.removeEventListener('touchmove', ghostTouchMoveH)
+  if (ghostTouchEndH) window.removeEventListener('touchend', ghostTouchEndH)
+  if (ghostCancelH) window.removeEventListener('pointercancel', ghostCancelH)
+  ghostMoveH = null; ghostUpH = null; ghostTouchMoveH = null; ghostTouchEndH = null; ghostCancelH = null
 }
 
 function ghostMove(e: PointerEvent) {
@@ -628,7 +686,23 @@ function ghostDrop() {
     selectCargo(cg.id)
   } else if (g.moved && !g.valid) {
     showToast(t('此处放不下，货物会重叠或超高', 'Cannot place here: overlap or over height', 'Không đặt được: chồng lấn hoặc vượt cao', 'Не поставить: пересечение или превышение высоты'))
+  } else if (!g.moved) {
+    // 轻点待摆放卡片：武装模式，下一步点画布放置
+    armedId.value = armedId.value === it.id ? null : it.id
+    if (armedId.value != null) showToast(t('已选中，点击画布放置', 'Selected — tap the 3D view to place', 'Đã chọn — chạm vào vùng 3D để đặt', 'Выбрано — нажмите на 3D-вид для размещения'))
   }
+  ghostState = null
+}
+
+function abortGhost() {
+  if (!ghostState || !scene) return
+  const g = ghostState
+  scene.remove(g.mesh)
+  g.mesh.geometry.dispose()
+  const m: any = g.mesh.material
+  if (m) m.dispose()
+  ghostId.value = null
+  detachGhostListeners()
   ghostState = null
 }
 
@@ -728,12 +802,38 @@ function onPointerMove(e: PointerEvent) {
   hoverRay()
 }
 
-function onPointerUp() {
+function onPointerUp(e: PointerEvent) {
   if (dragState && dragState.moved) {
     resettleAll()
     if (dragState.id != null) selectCargo(dragState.id)
+  } else if (dragState && !dragState.moved && armedId.value != null) {
+    placeArmed(e)
   }
   dragState = null
+}
+
+/* 武装模式：轻点卡片后，点画布任意位置放置 */
+function placeArmed(e: PointerEvent) {
+  const it = stageItems.value.find(s => s.id === armedId.value)
+  if (!it) { armedId.value = null; return }
+  if (!raycaster || !camera) return
+  updateMouse(e)
+  raycaster.setFromCamera(mouseV, camera)
+  const pt = new THREE.Vector3()
+  if (!raycaster.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), pt)) return
+  const d = dropAt(pt.x, pt.z, mm2u(it.W), mm2u(it.L), -1, mm2u(it.H))
+  const c = CONTAINERS[curType.value]
+  const overH = d.y + mm2u(it.H) > mm2u(c.H) + 0.002
+  if (overH || d.overlap) {
+    showToast(t('此处放不下，货物会重叠或超高', 'Cannot place here: overlap or over height', 'Không đặt được: chồng lấn hoặc vượt cao', 'Не поставить: пересечение или превышение высоты'))
+    return
+  }
+  const cg: Cargo = { id: uid++, name: it.name, L: it.L, W: it.W, H: it.H, kg: it.kg, x: d.x, y: d.y, z: d.z, hex: it.hex }
+  buildCargoMesh(cg)
+  cargos.value.push(cg)
+  stageItems.value = stageItems.value.filter(s => s.id !== it.id)
+  armedId.value = null
+  selectCargo(cg.id)
 }
 
 function onWheel(e: WheelEvent) {
@@ -864,6 +964,92 @@ function onStageChipPointerDown(it: StageItem, e: PointerEvent) {
   startGhostDrag(it, e)
 }
 
+/* ================= 触屏：待摆放长按删除 / 3D 双指缩放 ================= */
+let stageLongPressTimer: ReturnType<typeof setTimeout> | null = null
+let stageLongPressId: number | null = null
+let stageTouchMoved = false
+let pinchStart: { dist: number; radius: number } | null = null
+
+function onStageTouchStart(it: StageItem) {
+  stageLongPressId = it.id
+  stageTouchMoved = false
+  if (stageLongPressTimer) clearTimeout(stageLongPressTimer)
+  stageLongPressTimer = setTimeout(() => {
+    // 长按 550ms 未动：中止 ghost 拖拽并删除该卡片
+    if (!stageTouchMoved && stageLongPressId != null) {
+      abortGhost()
+      removeStageItem(stageLongPressId)
+      stageLongPressId = null
+    }
+  }, 550)
+}
+function onStageTouchMove() {
+  stageTouchMoved = true
+  if (stageLongPressTimer) { clearTimeout(stageLongPressTimer); stageLongPressTimer = null }
+}
+function onStageTouchEnd(it: StageItem) {
+  if (stageLongPressTimer) { clearTimeout(stageLongPressTimer); stageLongPressTimer = null }
+  // 长按已删除则不进拖拽
+  if (stageLongPressId == null) return
+  stageLongPressId = null
+  void it
+}
+
+function onTouchStart(e: TouchEvent) {
+  if (e.touches.length === 2 && renderer) {
+    cancelCanvasPress()
+    const dx = e.touches[0].clientX - e.touches[1].clientX
+    const dy = e.touches[0].clientY - e.touches[1].clientY
+    pinchStart = { dist: Math.hypot(dx, dy), radius: orbitState.radius }
+    return
+  }
+  // 单指：启动画布长按删除（550ms 内未动且指下有货物 → 删除）
+  startCanvasPress(e)
+}
+function onTouchMove(e: TouchEvent) {
+  cancelCanvasPress()
+  if (e.touches.length === 2 && pinchStart && renderer) {
+    e.preventDefault()
+    const dx = e.touches[0].clientX - e.touches[1].clientX
+    const dy = e.touches[0].clientY - e.touches[1].clientY
+    const c = CONTAINERS[curType.value]
+    const d = Math.max(mm2u(c.L), mm2u(c.W), mm2u(c.H))
+    const ratio = pinchStart.dist / Math.max(Math.hypot(dx, dy), 20)
+    orbitState.radius = Math.min(Math.max(pinchStart.radius * ratio, d * 0.35), d * 6)
+    applyOrbit()
+  }
+}
+function onTouchEnd() {
+  cancelCanvasPress()
+  pinchStart = null
+}
+
+/* 画布长按删除 */
+let canvasPressTimer: ReturnType<typeof setTimeout> | null = null
+let canvasPressPos = { x: 0, y: 0 }
+function startCanvasPress(e: TouchEvent) {
+  const t0 = e.touches[0]
+  canvasPressPos = { x: t0.clientX, y: t0.clientY }
+  if (canvasPressTimer) clearTimeout(canvasPressTimer)
+  canvasPressTimer = setTimeout(() => {
+    canvasPressTimer = null
+    if (!scene || !raycaster || !camera || dragState?.moved) return
+    updateMouse({ clientX: canvasPressPos.x, clientY: canvasPressPos.y })
+    raycaster.setFromCamera(mouseV, camera)
+    const hits = raycaster.intersectObjects(boxGroup!.children, false)
+    if (hits.length) {
+      const cg = cargos.value.find(c => c.id === hits[0].object.userData.cargoId)
+      if (cg) {
+        removeCargo(cg.id)
+        if (navigator.vibrate) navigator.vibrate(30)
+      }
+    }
+  }, 550)
+}
+function cancelCanvasPress() {
+  if (canvasPressTimer) { clearTimeout(canvasPressTimer); canvasPressTimer = null }
+}
+
 /* ================= 生命周期 ================= */
 function onResize() {
   if (!camera || !renderer || !viewportEl.value) return
@@ -910,6 +1096,9 @@ onMounted(() => {
   cv.addEventListener('pointerup', onPointerUp)
   cv.addEventListener('wheel', onWheel, { passive: false })
   cv.addEventListener('contextmenu', onContextMenu)
+  cv.addEventListener('touchstart', onTouchStart, { passive: true })
+  cv.addEventListener('touchmove', onTouchMove, { passive: false })
+  cv.addEventListener('touchend', onTouchEnd)
   animate()
 
   presets.value = getPresetList()
@@ -926,8 +1115,14 @@ onBeforeUnmount(() => {
     cv.removeEventListener('pointerup', onPointerUp)
     cv.removeEventListener('wheel', onWheel)
     cv.removeEventListener('contextmenu', onContextMenu)
+    cv.removeEventListener('touchstart', onTouchStart)
+    cv.removeEventListener('touchmove', onTouchMove)
+    cv.removeEventListener('touchend', onTouchEnd)
   }
   if (rafId) cancelAnimationFrame(rafId)
+  if (stageLongPressTimer) clearTimeout(stageLongPressTimer)
+  if (canvasPressTimer) clearTimeout(canvasPressTimer)
+  stageLongPressId = null
   cargos.value.forEach(cg => disposeMesh(cg.id))
   if (scene && decorGroup) scene.remove(decorGroup)
   if (renderer) {
@@ -1018,11 +1213,15 @@ onBeforeUnmount(() => {
   background: #fff; padding: 9px 6px 7px; cursor: grab;
   &:hover { border-color: #1a6fd4; background: #f0f5ff; }
   &:active { cursor: grabbing; }
+  &.armed { border-color: #1a6fd4; background: #f0f5ff; box-shadow: 0 0 0 2px rgba(26, 111, 212, 0.22); }
 }
+.cl-viewport canvas { touch-action: none; -webkit-touch-callout: none; }
 .sc-cube { flex-shrink: 0; line-height: 0; svg { width: 56px; height: auto; } }
 .sc-name { max-width: 100%; font-weight: 600; font-size: 12px; color: #1a2744; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sc-dim { max-width: 100%; color: #8896a5; font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
 .cl-stageEmpty { font-size: 11px; color: #b8c4d0; text-align: center; padding: 20px 4px; line-height: 1.9; }
+.cl-stageEmpty span { display: block; }
+.hint-mobile { display: none; }
 
 /* ---- 右侧 ---- */
 .cl-panel {
@@ -1091,6 +1290,11 @@ input[type='number']::-webkit-inner-spin-button { -webkit-appearance: none; marg
   padding: 7px 11px; border-radius: 8px; font-size: 12px; line-height: 1.6;
   pointer-events: none; max-width: 280px; white-space: nowrap;
 }
+@supports (height: 100dvh) {
+  @media (max-width: 900px) {
+    .cl-viewport { height: 52dvh; min-height: 320px; max-height: 60dvh; }
+  }
+}
 .cl-modal-mask {
   position: fixed; inset: 0; background: rgba(15, 25, 40, 0.45); z-index: 40;
   display: flex; align-items: center; justify-content: center;
@@ -1117,7 +1321,76 @@ input[type='number']::-webkit-inner-spin-button { -webkit-appearance: none; marg
 }
 
 @media (max-width: 900px) {
-  .cl-hero { padding: 24px 0 14px; padding-top: calc(24px + 90px); }
-  .cl-app { height: calc(100vh - 80px - 130px); }
+  .cl-hero { padding: 20px 0 12px; padding-top: calc(20px + 64px); }
+
+  /* ---- 手机：竖向单列，页面整体纵向滚 ---- */
+  .cl-scroll { overflow-x: hidden; }
+  .container-loading-view { padding-bottom: 0; }
+  .cl-app {
+    display: flex; flex-direction: column;
+    height: auto; min-height: 0; min-width: 0;
+    border-top: none;
+  }
+  .cl-spacer { display: none; }
+
+  /* 货柜类型：横滑胶囊条 */
+  .cl-sidebar {
+    width: 100%; box-sizing: border-box; flex-direction: row;
+    overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch;
+    gap: 8px; padding: 10px 12px; border-right: none; border-bottom: 1px solid #dde3ea;
+    h3 { display: none; }
+  }
+  .btn-container {
+    flex-shrink: 0; white-space: nowrap; padding: 9px 14px; font-size: 14px;
+    border-radius: 20px; text-align: center;
+  }
+  .cl-btn-reset { margin: 0; flex-shrink: 0; padding: 9px 14px; font-size: 14px; border-radius: 20px; }
+
+  /* 3D 画布：主视觉区 */
+  .cl-viewport { flex: none; height: 52vh; min-height: 320px; max-height: 60vh; width: 100%; }
+  .cl-loading { font-size: 13px; }
+  .stat-bar { right: 8px; left: 8px; bottom: 54px; gap: 5px; }
+  .stat-chip { padding: 4px 9px; font-size: 12px; border-radius: 5px; }
+  .cl-btn-view { bottom: 8px; right: 8px; padding: 7px 14px; font-size: 13px; }
+
+  /* 待摆放：横滑一行 */
+  .cl-stage {
+    width: 100%; box-sizing: border-box; border-left: none; border-bottom: 1px solid #dde3ea;
+    order: 3;
+  }
+  .cl-stageList {
+    flex-direction: row; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch;
+    padding: 6px 10px; gap: 8px;
+  }
+  .stage-chip { flex-shrink: 0; min-width: 92px; padding: 8px 6px 6px; -webkit-touch-callout: none; }
+  .cl-stage h3 { text-align: left; padding: 10px 12px 6px; letter-spacing: 1px; font-size: 14px; }
+  .cl-stageEmpty { white-space: nowrap; padding: 14px 12px; }
+  .hint-desktop { display: none; }
+  .hint-mobile { display: block; }
+
+  /* 表单 + 已装清单 */
+  .cl-panel {
+    width: 100%; box-sizing: border-box; border-left: none; order: 4;
+  }
+  .cl-panel h3 { font-size: 15px; }
+  .form-row { flex-wrap: wrap; }
+  .form-row-name .f-name { min-width: 0; width: 100%; }
+  .f-name { flex: 1 1 100%; }
+  .form-row-dims { justify-content: flex-start; }
+  .dim-input { width: 0; flex: 1 1 26%; min-width: 64px; }
+  .form-row-qty { justify-content: flex-start; }
+  .form-row-qty .f-qty { flex: 1 1 20%; min-width: 56px; }
+  .form-row-qty .f-kg { width: 0; flex: 1 1 28%; min-width: 70px; }
+  .form-row input { padding: 9px 8px; font-size: 15px; }  // ≥15px：iOS 不自动放大输入框
+  .cl-btn-add { width: calc(100% - 24px); margin: 0 12px 6px; padding: 11px; font-size: 15px; }
+  .presets-box { padding: 8px 12px 0; }
+  .cargo-title { margin-top: 8px; margin-left: 12px; margin-right: 12px; }
+  .cargoList { padding: 6px 12px; }
+  .panel-actions { padding: 10px 12px 16px; }
+
+  /* 弹窗 / toast 适配 */
+  .cl-modal { width: min(88vw, 360px); padding: 18px 18px; }
+  .cl-toast { top: 70px; font-size: 12px; padding: 8px 14px; max-width: 86vw; white-space: normal; }
+  .cl-tooltip { display: none; }
 }
 </style>
