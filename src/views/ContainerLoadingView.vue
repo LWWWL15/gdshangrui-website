@@ -140,16 +140,20 @@ const CONTAINERS = {
   '40GP': { L: 12032, W: 2352, H: 2393, maxKg: 26680 },
   '40HQ': { L: 12032, W: 2352, H: 2698, maxKg: 26580 },
   '45HQ': { L: 13556, W: 2450, H: 2696, maxKg: 25600 },
+  '20OT': { L: 5898, W: 2352, H: 2352, maxKg: 21770 },
+  '40OT': { L: 12032, W: 2352, H: 2352, maxKg: 26680 },
 } as const
 type CType = keyof typeof CONTAINERS
 
 const typeWord = (type: CType) => {
+  if (type.endsWith('OT')) return t('开顶柜', 'Open Top', 'Container mở nóc', 'С открытым верхом')
   const highCube = type.endsWith('HQ')
   return highCube ? t('高柜', 'High Cube', 'Container cao', 'Высокий') : t('普柜', 'Standard', 'Container tiêu chuẩn', 'Стандарт')
 }
-const containerList = (Object.keys(CONTAINERS) as CType[]).map(type => ({
+// computed：语言切换时按钮 label 实时重算
+const containerList = computed(() => (Object.keys(CONTAINERS) as CType[]).map(type => ({
   type, label: `${type} ${typeWord(type)}`,
-}))
+})))
 const containerLabel = (type: CType) => `${type} ${typeWord(type)}`
 
 const PRESET_KEY = 'zhuanggui_presets_v1'
@@ -157,10 +161,18 @@ const mm2u = (mm: number) => mm / 1000
 const fmtKg = (kg: number) => (!kg || kg === 0) ? '0kg' : (kg % 1 === 0 ? kg + 'kg' : (+kg).toFixed(1) + 'kg')
 const colorHexStr = (hex: number) => hex.toString(16).padStart(6, '0')
 
+/* 固定色板（官网截图提取）：同名货物永远同色，新名字按出现顺序领色，8 色循环 */
+const CARGO_PALETTE = [0xbd162c, 0xff791a, 0x773275, 0xce5b78, 0x80c544, 0x606daf, 0xf0e732, 0x87cdd0]
+const cargoColorMap = new Map<string, number>()
+let paletteCursor = 0
+
 function colorFromName(name: string): number {
-  let h = 0
-  for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0
-  return new THREE.Color(`hsl(${h % 360}, 62%, 58%)`).getHex()
+  const key = name.trim()
+  if (!cargoColorMap.has(key)) {
+    cargoColorMap.set(key, CARGO_PALETTE[paletteCursor % CARGO_PALETTE.length])
+    paletteCursor++
+  }
+  return cargoColorMap.get(key)!
 }
 
 /* 卡片 mini 等轴测立方体 */
@@ -316,10 +328,22 @@ function buildContainer(type: CType) {
     new THREE.Vector3(-xHalf, 0, -zHalf), new THREE.Vector3(xHalf, 0, -zHalf),
     new THREE.Vector3(xHalf, 0, zHalf), new THREE.Vector3(-xHalf, 0, zHalf), new THREE.Vector3(-xHalf, 0, -zHalf),
   ]))
-  decorGroup.add(loop([
-    new THREE.Vector3(-xHalf, H, -zHalf), new THREE.Vector3(xHalf, H, -zHalf),
-    new THREE.Vector3(xHalf, H, zHalf), new THREE.Vector3(-xHalf, H, zHalf), new THREE.Vector3(-xHalf, H, -zHalf),
-  ]))
+  // 开顶柜：顶框虚线，示意可拆篷布顶；普通柜实线
+  const isOT = type.endsWith('OT')
+  if (isOT) {
+    const dashedMat = new THREE.LineDashedMaterial({ color: 0x5f7fa8, dashSize: 0.14, gapSize: 0.09 })
+    const topLoop = new THREE.Line(new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(-xHalf, H, -zHalf), new THREE.Vector3(xHalf, H, -zHalf),
+      new THREE.Vector3(xHalf, H, zHalf), new THREE.Vector3(-xHalf, H, zHalf), new THREE.Vector3(-xHalf, H, -zHalf),
+    ]), dashedMat)
+    topLoop.computeLineDistances()
+    decorGroup.add(topLoop)
+  } else {
+    decorGroup.add(loop([
+      new THREE.Vector3(-xHalf, H, -zHalf), new THREE.Vector3(xHalf, H, -zHalf),
+      new THREE.Vector3(xHalf, H, zHalf), new THREE.Vector3(-xHalf, H, zHalf), new THREE.Vector3(-xHalf, H, -zHalf),
+    ]))
+  }
   ;([-xHalf, xHalf]).forEach(x => {
     ;([-zHalf, zHalf]).forEach(z => {
       decorGroup!.add(loop([new THREE.Vector3(x, 0, z), new THREE.Vector3(x, H, z)]))
@@ -342,6 +366,7 @@ function buildContainer(type: CType) {
   decorGroup.add(sprite(`L ${c.L}mm`, '#5a6b7f', 0.5, new THREE.Vector3(0, -0.1, zHalf + 0.45)))
   decorGroup.add(sprite(`W ${c.W}mm`, '#5a6b7f', 0.5, new THREE.Vector3(xHalf + 0.55, -0.1, 0)))
   decorGroup.add(sprite(`H ${c.H}mm`, '#5a6b7f', 0.5, new THREE.Vector3(-xHalf - 0.55, H / 2, 0)))
+  if (isOT) decorGroup.add(sprite(t('开顶', 'Open Top', 'Mở nóc', 'Откр. верх'), '#a86a1f', 0.5, new THREE.Vector3(0, H + 0.35, 0)))
 
   scene.add(decorGroup)
 }
