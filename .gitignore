@@ -9,3 +9,4 @@ dist_old_*/
 .DS_Store
 Thumbs.db
 vite.config.ts.timestamp-*.mjs
+.backups/
