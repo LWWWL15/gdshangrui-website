@@ -59,10 +59,23 @@ const VN_KEY_MAP = {
   'mh3248x100t-20260425': { 'Power': 'Hydraulic Motor Power', 'Max Processing Height': 'Stroke Height' },
   'mh3248x100t-20260509': { 'Hydraulic Motor': 'Hydraulic Motor Power', 'Feeding Motor': 'Feed Motor Power', 'Max Processing Height': 'Stroke Height' },
   'mh3248x30t-20260429': { 'Max Processing Height': 'Stroke Height', 'Power': 'Hydraulic Motor Power' },
-  'mh3248x50t-20260604': { 'Plate Opening Distance': 'Stroke Height', 'Lower Table Load Capacity': 'Load Capacity' },
+  'mh3248x50t-20260604': { 'Plate Opening Distance': 'Stroke Height', 'Lower Table Load Capacity': 'Load Capacity', 'Power': 'Total Power' },
   'mh3248x50t-20260414': { 'Stroke': 'Stroke Height', 'Power': 'Hydraulic Motor Power' },
   'mj1300-xd5-20240716': { 'Overall Dimensions': 'Overall Dimensions (Approx.)' },
   'mh1325-20260608': { 'Overall Dimensions': 'Overall Dimensions (Approx.)' },
+}
+
+// ⑤b 越南语值归一化表。
+//     补丁 valueVnPatch 给的值有时不是越语写法，直接写进去会让 vn 与 cn/mic/ru 三语对不上。
+//     逐条核对后在此显式指定「这个键最终该写成什么」：
+//     · mh3248x50t-20260604 的 Power：补丁写 '7.5kW+2.2kW'（液压 7.5 + 送料 2.2 的分项式），
+//       全站其余 Total Power 行（79.7kW / 80.5kW / 32.2kW …）一律用合计值 → 合计 9.7kW，
+//       越语按本站习惯用逗号小数 → '9,7 kW'（与 cn/mic 的 '9.7kW' 对应）。
+//     · 同理 Flatness：补丁 '0.15mm/m' → 越语 '0,15 mm/m'（俄语行已是 '0,15 мм/м'）。
+//     key = '<model>|<补丁键>'
+const VN_VALUE_NORMALIZE = {
+  'mh3248x50t-20260604|Power': '9,7 kW',
+  'mh3248x50t-20260604|Flatness': '0,15 mm/m',
 }
 
 // ============================================================
@@ -267,7 +280,7 @@ for (const r of fileChanges) {
 // ⑤ valueVn → products.ts
 // ============================================================
 const vp = patch.valueVnPatch || {}
-const vnPlan = { hitSame: 0, hitChange: 0, hitNew: 0, mapped: 0, held: [] }
+const vnPlan = { hitSame: 0, hitChange: 0, hitNew: 0, mapped: 0, normalized: 0, held: [] }
 const vnEdits = []   // {line, oldVal, newVal, keyMic, model}
 
 for (const [rawModel, vals] of Object.entries(vp)) {
@@ -289,7 +302,9 @@ for (const [rawModel, vals] of Object.entries(vp)) {
   const byMic = new Map(specs.map(s => [s.keyMic, s]))
   const mapFor = VN_KEY_MAP[model] || {}
 
-  for (const [patchKey, newVal] of Object.entries(vals)) {
+  for (const [patchKey, patchVal] of Object.entries(vals)) {
+    // ⑤b 值归一化：补丁给分项表达式时折算成全站惯例的合计值
+    const newVal = VN_VALUE_NORMALIZE[`${model}|${patchKey}`] ?? patchVal
     let spec = byMic.get(patchKey)
     let via = 'exact'
     if (!spec && mapFor[patchKey]) {
@@ -301,6 +316,7 @@ for (const [rawModel, vals] of Object.entries(vp)) {
       continue
     }
     if (via === 'map') vnPlan.mapped++
+    if (VN_VALUE_NORMALIZE[`${model}|${patchKey}`]) vnPlan.normalized++
     if (spec.valueVn === undefined) { vnPlan.hitNew++; vnEdits.push({ ...spec, newVal, model, keyMic: spec.keyMic, via, add: true }) }
     else if (spec.valueVn === newVal) { vnPlan.hitSame++; }
     else { vnPlan.hitChange++; vnEdits.push({ ...spec, newVal, model, keyMic: spec.keyMic, via, add: false }) }
@@ -310,6 +326,7 @@ for (const [rawModel, vals] of Object.entries(vp)) {
 console.log('\n[⑤ valueVn 回填计划]')
 console.log(`  可命中 ${vnPlan.hitSame + vnPlan.hitChange + vnPlan.hitNew} 条 = 值相同 ${vnPlan.hitSame} + 值将改 ${vnPlan.hitChange} + 新增字段 ${vnPlan.hitNew}`)
 console.log(`  其中走内置映射表 ${vnPlan.mapped} 条${VN_MAP ? '' : '（映射表已定义，但当前未启用 --vn-map）'}`)
+console.log(`  值归一化 ${vnPlan.normalized} 条（补丁给分项表达式 → 折算成合计值）`)
 console.log(`  挂起 ${vnPlan.held.length} 条（现网 keyMic 对不上，语义无法确认）`)
 for (const h of vnPlan.held) console.log(`    - ${h.model} | ${h.key} = ${h.val}  (${h.reason})`)
 if (vnEdits.length) {
